@@ -5,11 +5,13 @@
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:cli": "esbuild src/cli.ts --bundle --platform=node --format=esm --outfile=.claude/skills/tutor-discursos/scripts/marco.mjs"
   },
   "license": "UNLICENSED",
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },
