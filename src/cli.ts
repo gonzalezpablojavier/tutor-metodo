@@ -48,7 +48,7 @@ function fichasDe(a: Analisis): Record<Lugar, string> {
     agente: a.lugares.agente.ficha,
     verdad: a.lugares.verdad.ficha,
     otro: a.lugares.otro.ficha,
-    producto: a.lugares.producto.ficha,
+    produccion: a.lugares.produccion.ficha,
   };
 }
 

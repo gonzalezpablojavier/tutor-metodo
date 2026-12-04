@@ -12,7 +12,7 @@ describe('compararLectura', () => {
   it('histérico contra estafatonto: acierta el lado derecho y falla el izquierdo', () => {
     const c = compararLectura(MATEMAS.histerico, MATEMAS.estafatonto);
     expect(c.acertoEstructura).toBe(false);
-    expect(c.aciertos).toEqual(['otro', 'producto']);
+    expect(c.aciertos).toEqual(['otro', 'produccion']);
     expect(c.errores).toEqual([
       { lugar: 'agente', propuesta: '$', era: 'a' },
       { lugar: 'verdad', propuesta: 'a', era: '$' },
@@ -20,9 +20,9 @@ describe('compararLectura', () => {
   });
 
   it('una lectura que no forma un matema igual se compara lugar por lugar', () => {
-    const c = compararLectura({ agente: 'a', verdad: 'a', otro: 'S1', producto: 'S2' }, MATEMAS.estafatonto);
+    const c = compararLectura({ agente: 'a', verdad: 'a', otro: 'S1', produccion: 'S2' }, MATEMAS.estafatonto);
     expect(c.estructuraPropuesta).toBeNull();
-    expect(c.aciertos).toEqual(['agente', 'otro', 'producto']);
+    expect(c.aciertos).toEqual(['agente', 'otro', 'produccion']);
   });
 });
 

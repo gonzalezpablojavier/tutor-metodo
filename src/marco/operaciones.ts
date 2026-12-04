@@ -14,22 +14,22 @@ export function invertir(m: Matema): Matema {
   return { ...m, agente: m.verdad, verdad: m.agente };
 }
 
-/** Un cuarto de vuelta: cada ficha avanza un lugar (agente → otro → producto → verdad). */
+/** Un cuarto de vuelta: cada ficha avanza un lugar (agente → otro → producción → verdad). */
 export function girar(m: Matema): Matema {
-  return { agente: m.verdad, otro: m.agente, producto: m.otro, verdad: m.producto };
+  return { agente: m.verdad, otro: m.agente, produccion: m.otro, verdad: m.produccion };
 }
 
 /** Un cuarto de vuelta en sentido contrario. */
 export function girarAtras(m: Matema): Matema {
-  return { agente: m.otro, otro: m.producto, producto: m.verdad, verdad: m.agente };
+  return { agente: m.otro, otro: m.produccion, produccion: m.verdad, verdad: m.agente };
 }
 
 /**
  * De un discurso a su virus vecino: el agente queda fijo y los otros tres rotan
- * (el otro baja a verdad, el producto sube a otro, la verdad pasa a producto).
+ * (el otro baja a verdad, la producción sube a otro, la verdad pasa a producción).
  */
 export function enfermar(m: Matema): Matema {
-  return { agente: m.agente, verdad: m.otro, otro: m.producto, producto: m.verdad };
+  return { agente: m.agente, verdad: m.otro, otro: m.produccion, produccion: m.verdad };
 }
 
 function comoVirus(m: Matema, origen: string): Virus {

@@ -31,7 +31,7 @@ Solo este JSON, sin texto antes ni después:
     "agente":   { "ficha": "", "enEscena": "", "porQue": "" },
     "verdad":   { "ficha": "", "enEscena": "", "porQue": "" },
     "otro":     { "ficha": "", "enEscena": "", "porQue": "" },
-    "producto": { "ficha": "", "enEscena": "", "porQue": "" }
+    "produccion": { "ficha": "", "enEscena": "", "porQue": "" }
   },
   "contraste": {
     "porInversion": "cómo sería la escena con lo tapado a la vista",

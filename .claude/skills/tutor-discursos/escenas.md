@@ -21,7 +21,7 @@ Hay cuatro, una por virus. Cuando el usuario ya las hizo todas, practicar con es
 - Demanda: `A_a_B`, `SI_NO`.
 - Agente `a`: el cartel, la promesa de ser escuchado.
 - Otro `S1`: el cliente puesto como el que manda.
-- Producto `S2`: ticket, encuesta, métrica.
+- Producción `S2`: ticket, encuesta, métrica.
 - Verdad `$`: no hay respuesta para dar.
 
 ---
@@ -41,7 +41,7 @@ Hay cuatro, una por virus. Cuando el usuario ya las hizo todas, practicar con es
 - Demanda: `B_a_A`, `SI_NO`.
 - Agente `S2`: un saber que ordena ("está comprobado", "el método dice").
 - Otro `$`: la persona puesta como sujeto en falta.
-- Producto `S1`: el mandato que se lleva: "tengo que trabajar más en mí".
+- Producción `S1`: el mandato que se lleva: "tengo que trabajar más en mí".
 - Verdad `a`: eso no se puede dar por orden.
 
 ---
@@ -61,7 +61,7 @@ Hay cuatro, una por virus. Cuando el usuario ya las hizo todas, practicar con es
 - Demanda: `B_a_A`, `NO_SI`.
 - Agente `$`: alguien que dice no querer.
 - Otro `S2`: el otro, puesto a adivinar y a trabajar para acertar.
-- Producto `a`: un regalo que, llegue o no, queda mal.
+- Producción `a`: un regalo que, llegue o no, queda mal.
 - Verdad `S1`: la orden tapada: "regalame".
 
 ---
@@ -81,5 +81,5 @@ Hay cuatro, una por virus. Cuando el usuario ya las hizo todas, practicar con es
 - Demanda: `A_a_B`, `NO_SI`.
 - Agente `S1`: la que manda en la mesa: sirve y sentencia.
 - Otro `a`: el sobrino, puesto como el que traga.
-- Producto `$`: sale en falta coma o no coma.
+- Producción `$`: sale en falta coma o no coma.
 - Verdad `S2`: un saber tapado sobre cómo se debe comer.

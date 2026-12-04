@@ -7,17 +7,17 @@ describe('validarMatema', () => {
   });
 
   it('rechaza una ficha que no existe', () => {
-    const r = validarMatema({ agente: 'S3', verdad: '$', otro: 'S2', producto: 'a' });
+    const r = validarMatema({ agente: 'S3', verdad: '$', otro: 'S2', produccion: 'a' });
     expect(r).toMatchObject({ ok: false, motivo: 'ficha_desconocida' });
   });
 
   it('rechaza una ficha repetida', () => {
-    const r = validarMatema({ agente: 'S1', verdad: 'S1', otro: 'S2', producto: 'a' });
+    const r = validarMatema({ agente: 'S1', verdad: 'S1', otro: 'S2', produccion: 'a' });
     expect(r).toMatchObject({ ok: false, motivo: 'ficha_repetida' });
   });
 
   it('rechaza una combinación que no está en el cuadro', () => {
-    const r = validarMatema({ agente: 'S1', verdad: 'a', otro: '$', producto: 'S2' });
+    const r = validarMatema({ agente: 'S1', verdad: 'a', otro: '$', produccion: 'S2' });
     expect(r).toMatchObject({ ok: false, motivo: 'fuera_del_cuadro' });
   });
 
@@ -27,8 +27,8 @@ describe('validarMatema', () => {
     for (const agente of fichas)
       for (const verdad of fichas)
         for (const otro of fichas)
-          for (const producto of fichas)
-            if (validarMatema({ agente, verdad, otro, producto }).ok) validas++;
+          for (const produccion of fichas)
+            if (validarMatema({ agente, verdad, otro, produccion }).ok) validas++;
     expect(validas).toBe(8);
   });
 });

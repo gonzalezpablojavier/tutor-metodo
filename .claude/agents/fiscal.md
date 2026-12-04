@@ -29,7 +29,7 @@ Solo este JSON:
     { "lugar": "agente",   "fichaAlternativa": "", "argumento": "", "solidez": 1 },
     { "lugar": "verdad",   "fichaAlternativa": "", "argumento": "", "solidez": 1 },
     { "lugar": "otro",     "fichaAlternativa": "", "argumento": "", "solidez": 1 },
-    { "lugar": "producto", "fichaAlternativa": "", "argumento": "", "solidez": 1 }
+    { "lugar": "produccion", "fichaAlternativa": "", "argumento": "", "solidez": 1 }
   ],
   "contraLaClasificacion": { "argumento": "", "solidez": 1 },
   "puntoMasFirme": { "lugar": "", "porQue": "por qué no lo pudiste refutar" },

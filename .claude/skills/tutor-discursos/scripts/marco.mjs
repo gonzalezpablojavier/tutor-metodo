@@ -4,7 +4,7 @@ import { dirname } from "node:path";
 
 // src/marco/fichas.ts
 var FICHAS = ["S1", "S2", "a", "$"];
-var LUGARES = ["agente", "otro", "producto", "verdad"];
+var LUGARES = ["agente", "otro", "produccion", "verdad"];
 var NOTACION = /^\s*([^\s/]+)\s*\/\s*([^\s/]+)\s*(?:→|->)\s*([^\s/]+)\s*\/\s*([^\s/]+)\s*$/;
 function esFicha(valor) {
   return FICHAS.includes(valor);
@@ -14,13 +14,13 @@ function leerMatema(notacion) {
   if (!partes) {
     throw new Error(`Notaci\xF3n de matema inv\xE1lida: "${notacion}"`);
   }
-  const [agente, verdad, otro, producto] = partes.slice(1, 5);
-  for (const ficha of [agente, verdad, otro, producto]) {
+  const [agente, verdad, otro, produccion] = partes.slice(1, 5);
+  for (const ficha of [agente, verdad, otro, produccion]) {
     if (ficha === void 0 || !esFicha(ficha)) {
       throw new Error(`Ficha desconocida "${ficha}" en "${notacion}"`);
     }
   }
-  return { agente, verdad, otro, producto };
+  return { agente, verdad, otro, produccion };
 }
 function mismoMatema(a, b) {
   return LUGARES.every((lugar) => a[lugar] === b[lugar]);
@@ -70,13 +70,13 @@ function invertir(m) {
   return { ...m, agente: m.verdad, verdad: m.agente };
 }
 function girar(m) {
-  return { agente: m.verdad, otro: m.agente, producto: m.otro, verdad: m.producto };
+  return { agente: m.verdad, otro: m.agente, produccion: m.otro, verdad: m.produccion };
 }
 function girarAtras(m) {
-  return { agente: m.otro, otro: m.producto, producto: m.verdad, verdad: m.agente };
+  return { agente: m.otro, otro: m.produccion, produccion: m.verdad, verdad: m.agente };
 }
 function enfermar(m) {
-  return { agente: m.agente, verdad: m.otro, otro: m.producto, producto: m.verdad };
+  return { agente: m.agente, verdad: m.otro, otro: m.produccion, produccion: m.verdad };
 }
 function comoVirus(m, origen) {
   const e = identificar(m);
@@ -334,7 +334,7 @@ function fichasDe(a) {
     agente: a.lugares.agente.ficha,
     verdad: a.lugares.verdad.ficha,
     otro: a.lugares.otro.ficha,
-    producto: a.lugares.producto.ficha
+    produccion: a.lugares.produccion.ficha
   };
 }
 function comparar({ propia, referencia }) {

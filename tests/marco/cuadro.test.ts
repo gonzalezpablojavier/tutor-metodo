@@ -11,12 +11,12 @@ import {
 } from '../../src/marco/index.js';
 
 describe('notación de matemas', () => {
-  it('lee agente/verdad → otro/producto', () => {
+  it('lee agente/verdad → otro/produccion', () => {
     expect(leerMatema('S1/$ → S2/a')).toEqual({
       agente: 'S1',
       verdad: '$',
       otro: 'S2',
-      producto: 'a',
+      produccion: 'a',
     });
   });
 
