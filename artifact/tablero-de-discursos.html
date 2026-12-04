@@ -1,0 +1,443 @@
+<title>Tablero de Discursos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500;1,6..72,600&display=swap">
+<style>
+/* Layout: una columna de trabajo. Arriba el tablero de cuatro casilleros con sus fichas;
+   debajo la lectura que el marco deriva; después la bitácora y la referencia. */
+:root {
+  --bg: #f3f5f7; --surface: #ffffff; --sunk: #e9edf1;
+  --ink: #18212b; --muted: #586574; --line: #d3dae1;
+  --accent: #1f5f7a; --on-accent: #ffffff;
+  --s1: #a8520b; --s2: #2456a6; --a: #ad2748; --suj: #1b7350;
+  --ok: #1b7350; --warn: #9a5a00; --bad: #ad2748;
+  --display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10151b; --surface: #18202a; --sunk: #0c1015;
+    --ink: #e6ebf0; --muted: #96a4b3; --line: #2b3643;
+    --accent: #74c2df; --on-accent: #0c1015;
+    --s1: #f0a55e; --s2: #86b4ff; --a: #ff8fa9; --suj: #66d4a5;
+    --ok: #66d4a5; --warn: #f0b860; --bad: #ff8fa9;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10151b; --surface: #18202a; --sunk: #0c1015;
+  --ink: #e6ebf0; --muted: #96a4b3; --line: #2b3643;
+  --accent: #74c2df; --on-accent: #0c1015;
+  --s1: #f0a55e; --s2: #86b4ff; --a: #ff8fa9; --suj: #66d4a5;
+  --ok: #66d4a5; --warn: #f0b860; --bad: #ff8fa9;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.page { max-width: 780px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 28px; }
+h1 { font-family: var(--display); font-weight: 500; font-size: 2rem; line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 500; font-size: 1.35rem; margin: 0; text-wrap: balance; }
+h3 { font-size: .74rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+.lede { color: var(--muted); max-width: 60ch; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.mono { font-family: var(--mono); }
+.f-S1 { color: var(--s1); } .f-S2 { color: var(--s2); } .f-a { color: var(--a); } .f-suj { color: var(--suj); }
+
+/* Tablero */
+.board { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.grid { display: grid; grid-template-columns: 1fr 28px 1fr; gap: 0 6px; align-items: stretch; }
+.rowlabel { grid-column: 1 / -1; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 2px 2px 6px; }
+.bar { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 28px 1fr; gap: 0 6px; margin: 10px 0 4px; }
+.bar i { display: block; height: 2px; background: var(--ink); border-radius: 2px; }
+.arrow { display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: var(--muted); }
+.slot { appearance: none; font: inherit; color: inherit; text-align: left; cursor: pointer;
+  background: var(--sunk); border: 1.5px dashed var(--line); border-radius: 10px; padding: 10px 12px; min-width: 0;
+  display: flex; flex-direction: column; gap: 2px; min-height: 104px; }
+.slot.filled { border-style: solid; background: var(--surface); }
+.slot:hover, .slot.target { border-color: var(--accent); }
+.slot .coord { font-size: .72rem; color: var(--muted); }
+.slot .name { font-weight: 600; font-size: .86rem; }
+.slot .glyph { font-family: var(--display); font-style: italic; font-weight: 600; font-size: 2.5rem; line-height: 1; margin-top: auto; }
+.slot .glyph.empty { color: var(--line); font-style: normal; font-weight: 500; }
+.tray { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip { appearance: none; cursor: pointer; font-family: var(--display); font-style: italic; font-weight: 600; font-size: 1.5rem; line-height: 1;
+  width: 54px; height: 46px; border-radius: 10px; background: var(--surface); border: 1.5px solid var(--line); }
+.chip[aria-pressed="true"] { border-color: currentColor; box-shadow: inset 0 -3px 0 currentColor; }
+.chip.used { opacity: .45; }
+.tray .hint { color: var(--muted); font-size: .85rem; flex: 1 1 180px; min-width: 0; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+select, .btn { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
+.btn { cursor: pointer; }
+.btn:hover, select:hover { border-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Lectura */
+.verdict { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.verdict .what { font-family: var(--display); font-size: 1.7rem; font-weight: 500; line-height: 1.1; }
+.tag { font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; }
+.tag.virus { color: var(--bad); } .tag.discurso { color: var(--ok); } .tag.nada { color: var(--warn); }
+.matema { font-family: var(--mono); font-size: 1.02rem; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px 20px; }
+.facts > div { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.chain { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.step.now { border-color: var(--ink); }
+.step.sol { border-color: var(--ok); }
+.step .k { font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.step .v { font-weight: 600; overflow-wrap: anywhere; }
+.step .m { font-family: var(--mono); font-size: .74rem; color: var(--muted); overflow-wrap: anywhere; }
+.step .n { font-size: .78rem; color: var(--muted); }
+@media (max-width: 560px) { .chain { grid-template-columns: repeat(2, minmax(0, 1fr)); } h1 { font-size: 1.7rem; } }
+.note { border-left: 3px solid var(--line); padding-left: 12px; color: var(--muted); }
+.route { font-family: var(--mono); font-size: .88rem; overflow-wrap: anywhere; }
+
+/* Bitácora */
+.log { display: flex; flex-direction: column; gap: 8px; }
+.entry { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.entry .top { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.entry .when { font-family: var(--mono); font-size: .76rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.entry .scene { flex: 1 1 220px; min-width: 0; }
+.marks { display: flex; flex-wrap: wrap; gap: 6px; }
+.mark { font-size: .76rem; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line); }
+.mark.hit { color: var(--ok); border-color: currentColor; }
+.mark.miss { color: var(--bad); border-color: currentColor; }
+.formula { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: .88rem; }
+.formula dt { font-family: var(--display); font-style: italic; font-weight: 600; }
+.formula dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.stat b { display: block; font-family: var(--display); font-size: 1.5rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.stat span { font-size: .76rem; color: var(--muted); }
+.stat.weak { border-color: var(--warn); }
+.empty { color: var(--muted); border: 1px dashed var(--line); border-radius: 10px; padding: 14px; }
+
+/* Referencia */
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+summary { cursor: pointer; font-weight: 600; }
+.scroll { overflow-x: auto; margin-top: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: .86rem; min-width: 520px; }
+th, td { text-align: left; vertical-align: top; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line); }
+th { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) { .slot, .chip { transition: border-color .12s ease; } }
+</style>
+
+<div class="page">
+  <header class="stack">
+    <h1>Tablero de Discursos</h1>
+    <p class="lede">Poné las cuatro fichas en los cuatro casilleros. El tablero te dice qué discurso o virus armaste, cuál es su discurso base y adónde deriva si no se resuelve.</p>
+  </header>
+
+  <section class="board" aria-label="Tablero">
+    <div class="grid" id="grid"></div>
+    <div class="tray">
+      <div id="tray" class="tray" role="group" aria-label="Fichas"></div>
+      <p class="hint" id="hint">Tocá una ficha y después un casillero.</p>
+    </div>
+    <div class="tools">
+      <label for="preset" class="mono" style="font-size:.8rem;color:var(--muted)">Cargar</label>
+      <select id="preset"></select>
+      <button class="btn" id="clear" type="button">Vaciar</button>
+    </div>
+  </section>
+
+  <section class="stack" id="reading" aria-live="polite"></section>
+
+  <section class="stack">
+    <h2>Bitácora de prácticas</h2>
+    <p class="lede">Cada práctica guarda tu primera lectura, la de antes de comparar. Las anota Claude cuando practicás con el tutor.</p>
+    <div class="summary" id="summary" hidden></div>
+    <div class="log" id="log"><p class="empty" id="logstate">Cargando la bitácora…</p></div>
+  </section>
+
+  <section class="stack">
+    <h2>Referencia</h2>
+    <details>
+      <summary>Fichas y casilleros</summary>
+      <div class="scroll"><table>
+        <tr><th>Ficha</th><th>Qué es</th></tr>
+        <tr><td class="mono f-suj">$</td><td>El sujeto, dividido entre dos polos.</td></tr>
+        <tr><td class="mono f-S1">S1</td><td>El significante amo: la palabra que marca el rumbo. Uno va adonde dice.</td></tr>
+        <tr><td class="mono f-S2">S2</td><td>El saber: el molde donde se inserta la cuestión.</td></tr>
+        <tr><td class="mono f-a">a</td><td>El objeto que se persigue. Para qué hablamos.</td></tr>
+      </table></div>
+      <div class="scroll"><table>
+        <tr><th>Casillero</th><th>Coordenada</th><th>Fila</th><th>Qué pasa ahí</th></tr>
+        <tr><td>Agente</td><td>Adonde</td><td>Manifiesto</td><td>Lo que se pone acá manda.</td></tr>
+        <tr><td>Otro</td><td>Por donde</td><td>Manifiesto</td><td>Lo que cae acá tiene que producir.</td></tr>
+        <tr><td>Verdad</td><td>Desde donde</td><td>Oculto</td><td>Lo oculto que ordena todo lo demás.</td></tr>
+        <tr><td>Producción</td><td>Resultado</td><td>Oculto</td><td>Lo que la situación produce.</td></tr>
+      </table></div>
+    </details>
+    <details>
+      <summary>Marcas para detectar cada virus</summary>
+      <div class="scroll"><table>
+        <tr><th>Virus</th><th>Con lo que NO</th><th>Con el afecto</th><th>Con el tiempo</th></tr>
+        <tr><td>Canalla</td><td>Lo encarna</td><td>Lo pone como verdad</td><td>Cree que lo deja en el pasado</td></tr>
+        <tr><td>New Age</td><td>No lo considera</td><td>Si lo siento, ya lo logré</td><td>Justifica por lo que pasó</td></tr>
+        <tr><td>Cínico</td><td>Lo sigue generando</td><td>Lo aparenta para lograr lo que quiere</td><td>Lo patea al futuro</td></tr>
+        <tr><td>Estafatonto</td><td>Lo defiende</td><td>Le dice al otro qué sentir</td><td>Lo cambia en el presente</td></tr>
+      </table></div>
+    </details>
+    <details>
+      <summary>La salida, en tres movimientos</summary>
+      <div class="stack" style="margin-top:10px">
+        <p><b>1. Localizar</b> en qué está estancada la situación.</p>
+        <p><b>2. Desocultar</b> la demanda y llevar la situación a su discurso base. Solo a ese: cualquier otro no resuelve, y el discurso deriva abre un segundo virus.</p>
+        <p><b>3. Formular</b> desde el discurso iniciado, en primera persona: de qué quedé puesto como objeto (<span class="mono f-a">a</span>), qué saber me funcionaba como verdad y por cuál lo cambio (<span class="mono f-S2">S2</span>), entre qué quedo partido y qué quiero (<span class="mono f-suj">$</span>), y cuál es mi palabra (<span class="mono f-S1">S1</span>).</p>
+      </div>
+    </details>
+  </section>
+</div>
+
+<script src="marco.js"></script>
+<script>
+(function () {
+  "use strict";
+  var M = window.Marco;
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+  if (!M) { $("reading").appendChild(el("p", "empty", "No se pudo cargar la lógica del tablero. Recargá la página.")); return; }
+
+  var ORDEN = ["agente", "otro", "verdad", "produccion"];
+  var CAS = {
+    agente: { nombre: "Agente", coord: "Adonde" },
+    otro: { nombre: "Otro", coord: "Por donde" },
+    verdad: { nombre: "Verdad", coord: "Desde donde" },
+    produccion: { nombre: "Producción", coord: "Resultado" }
+  };
+  var FCLS = { S1: "f-S1", S2: "f-S2", a: "f-a", "$": "f-suj" };
+  var NOMBRE = { amo: "Amo", histerico: "Histérico", iniciado: "Iniciado", universitario: "Universitario",
+    cinico: "Cínico", canalla: "Canalla", estafatonto: "Estafatonto", newAge: "New Age" };
+  var LECTURA = {
+    amo: "Mando, y hago que el otro, desde su saber, trabaje para producir el objeto. El sujeto queda oculto.",
+    universitario: "Yo soy el que sabe y pongo al otro en lugar de objeto. La verdad es que el que sabe se pone de amo.",
+    histerico: "Me declaro en falta y pongo al otro de amo, creyendo que sabe producir lo que quiero.",
+    iniciado: "Me reconozco como objeto al inicio y busco llegar a sujeto, ordenando mis propias palabras. La verdad es un saber que se puede interrogar.",
+    cinico: "Decide sobre la realidad del otro y lo toma como objeto, apoyado en un saber que le es dado. No cumple su palabra.",
+    newAge: "Cree que el camino es saber, y hace creer que producir ese objeto es evolucionar. No recorre: espera la revelación.",
+    canalla: "El sujeto en falta se apoya en verdad en el lugar de amo, y hace que el otro, que sabe, produzca el objeto.",
+    estafatonto: "El agente es objeto de un amo que “sabe”. Hay que curarse del tonto en uno. Es el que muta más fácil."
+  };
+  var DEMANDA = {
+    cinico: ["Te demando que NO recibas lo que SÍ te doy.", "Te demando que NO recibas lo que SÍ me demandás."],
+    canalla: ["Te demando que NO me des lo que SÍ te demando.", "Te demando que NO me des lo que SÍ me das."],
+    estafatonto: ["Te demando que SÍ me demandes lo que NO te voy a dar.", "Te demando que SÍ me demandes lo que NO me vas a recibir."],
+    newAge: ["Te demando que SÍ me des lo que NO me vas a dar.", "Te demando que SÍ me des lo que NO te voy a recibir."]
+  };
+  var MARCAS = {
+    canalla: ["Encarna lo que NO", "Pone el afecto como verdad", "Cree que lo deja en el pasado"],
+    newAge: ["No considera lo que NO", "Si lo siento, ya lo logré", "Justifica por lo que pasó"],
+    cinico: ["Sigue generando lo que NO", "Aparenta el afecto", "Lo patea al futuro"],
+    estafatonto: ["Defiende lo que NO", "Le dice al otro qué sentir", "Lo cambia en el presente"]
+  };
+  var MOV = { base: "discurso base", giro: "un cuarto de giro", giroAtras: "un cuarto de giro hacia atrás" };
+
+  var board = { agente: null, otro: null, verdad: null, produccion: null };
+  var picked = null;
+
+  try {
+    var saved = JSON.parse(localStorage.getItem("tablero") || "null");
+    if (saved) ORDEN.forEach(function (l) { if (M.FICHAS.indexOf(saved[l]) >= 0) board[l] = saved[l]; });
+  } catch (e) {}
+  if (ORDEN.every(function (l) { return !board[l]; })) board = Object.assign({}, M.MATEMAS.canalla);
+
+  function persist() { try { localStorage.setItem("tablero", JSON.stringify(board)); } catch (e) {} }
+
+  function place(lugar) {
+    if (!picked) {
+      if (board[lugar]) { picked = board[lugar]; board[lugar] = null; }
+      render(); return;
+    }
+    var prev = board[lugar];
+    ORDEN.forEach(function (l) { if (board[l] === picked) board[l] = prev && l !== lugar ? prev : null; });
+    board[lugar] = picked; picked = null;
+    persist(); render();
+  }
+
+  function slot(lugar) {
+    var b = el("button", "slot" + (board[lugar] ? " filled" : "") + (picked ? " target" : ""));
+    b.type = "button"; b.id = "slot-" + lugar;
+    b.setAttribute("aria-label", CAS[lugar].nombre + ": " + (board[lugar] || "vacío"));
+    b.appendChild(el("span", "name", CAS[lugar].nombre));
+    b.appendChild(el("span", "coord", CAS[lugar].coord));
+    var g = el("span", "glyph " + (board[lugar] ? FCLS[board[lugar]] : "empty"), board[lugar] || "·");
+    b.appendChild(g);
+    b.addEventListener("click", function () { place(lugar); });
+    return b;
+  }
+
+  function renderBoard() {
+    var g = $("grid"); g.textContent = "";
+    g.appendChild(el("div", "rowlabel", "Manifiesto"));
+    g.appendChild(slot("agente")); g.appendChild(el("div", "arrow", "→")); g.appendChild(slot("otro"));
+    var bar = el("div", "bar"); bar.appendChild(el("i")); bar.appendChild(el("span")); bar.appendChild(el("i")); g.appendChild(bar);
+    g.appendChild(el("div", "rowlabel", "Oculto"));
+    g.appendChild(slot("verdad")); g.appendChild(el("div")); g.appendChild(slot("produccion"));
+
+    var t = $("tray"); t.textContent = "";
+    M.FICHAS.forEach(function (f) {
+      var used = ORDEN.some(function (l) { return board[l] === f; });
+      var c = el("button", "chip " + FCLS[f] + (used ? " used" : ""), f);
+      c.type = "button"; c.id = "chip-" + (f === "$" ? "suj" : f);
+      c.setAttribute("aria-pressed", picked === f ? "true" : "false");
+      c.setAttribute("aria-label", "Ficha " + f);
+      c.addEventListener("click", function () { picked = picked === f ? null : f; render(); });
+      t.appendChild(c);
+    });
+    $("hint").textContent = picked ? "Ahora tocá el casillero donde va " + picked + "." : "Tocá una ficha y después un casillero.";
+  }
+
+  function fact(title, node) { var d = el("div"); d.appendChild(el("h3", null, title)); d.appendChild(node); return d; }
+  function lines(arr) { var w = el("div", "stack"); w.style.gap = "2px"; arr.forEach(function (s) { w.appendChild(el("p", null, s)); }); return w; }
+  function step(k, v, m, n, cls) {
+    var s = el("div", "step" + (cls ? " " + cls : ""));
+    s.appendChild(el("span", "k", k)); s.appendChild(el("span", "v", v)); s.appendChild(el("span", "m", m)); s.appendChild(el("span", "n", n));
+    return s;
+  }
+
+  function renderReading() {
+    var r = $("reading"); r.textContent = "";
+    var faltan = ORDEN.filter(function (l) { return !board[l]; });
+    if (faltan.length) {
+      r.appendChild(el("p", "empty", "Faltan " + faltan.length + " casillero" + (faltan.length > 1 ? "s" : "") + ": " +
+        faltan.map(function (l) { return CAS[l].nombre.toLowerCase(); }).join(", ") + "."));
+      return;
+    }
+    var v = M.validarMatema(board);
+    var head = el("div", "verdict");
+    if (!v.ok) {
+      head.appendChild(el("span", "what", "No existe en el cuadro"));
+      head.appendChild(el("span", "tag nada", "fuera del cuadro"));
+      r.appendChild(head);
+      r.appendChild(el("p", "matema", M.escribirMatema(board)));
+      r.appendChild(el("p", "note", "Solo ocho combinaciones son válidas: cuatro discursos y cuatro virus. Revisá algún casillero."));
+      return;
+    }
+    var e = v.estructura, esV = M.esVirus(e);
+    head.appendChild(el("span", "what", NOMBRE[e]));
+    head.appendChild(el("span", "tag " + (esV ? "virus" : "discurso"), esV ? "virus" : "discurso"));
+    r.appendChild(head);
+    r.appendChild(el("p", "matema", M.escribirMatema(v.matema)));
+    r.appendChild(el("p", null, LECTURA[e]));
+
+    var facts = el("div", "facts");
+    facts.appendChild(fact("Orden de las fichas", el("p", null, M.conservaElOrden(v.matema) ? "Se conserva: es un discurso." : "Está alterado: es un virus.")));
+    if (esV) {
+      facts.appendChild(fact("Demanda cruzada", lines(DEMANDA[e])));
+      facts.appendChild(fact("Marcas", lines(MARCAS[e])));
+    }
+    r.appendChild(facts);
+
+    var rutas = M.rutasAlAnalitico(e);
+    if (esV) {
+      var c = M.cadenaDe(e);
+      r.appendChild(el("h3", null, "Solución y derivas"));
+      var ch = el("div", "chain");
+      ch.appendChild(step("Solución", NOMBRE[c.discursoBase], M.escribirMatema(M.MATEMAS[c.discursoBase]), "Discurso base", "sol"));
+      ch.appendChild(step("Estás acá", NOMBRE[c.virus], M.escribirMatema(M.MATEMAS[c.virus]), "Virus", "now"));
+      ch.appendChild(step("Si no se resuelve", NOMBRE[c.discursoDeriva], M.escribirMatema(M.MATEMAS[c.discursoDeriva]), "Discurso deriva"));
+      ch.appendChild(step("Y después", NOMBRE[c.virusDeriva], M.escribirMatema(M.MATEMAS[c.virusDeriva]), "Segundo virus"));
+      r.appendChild(ch);
+      r.appendChild(el("p", "note", "Se resuelve solo en " + NOMBRE[c.discursoBase] + ". Llevarlo a " + NOMBRE[c.discursoDeriva] +
+        " parece una salida porque es un discurso, pero es la deriva y abre un " + NOMBRE[c.virusDeriva] + "."));
+    }
+    if (e !== "iniciado") {
+      r.appendChild(el("h3", null, "Ruta al discurso iniciado"));
+      r.appendChild(el("p", "route", describe(e, rutas.corta)));
+      if (rutas.alternativaAdelante) {
+        r.appendChild(el("p", "note", "Esa ruta gira hacia atrás, que es lo más exigente. Sin ese giro: " + describe(e, rutas.alternativaAdelante)));
+      }
+    } else {
+      r.appendChild(el("p", "note", "Este es el destino de toda salida: desde acá se formula, en primera persona."));
+    }
+  }
+  function describe(origen, ruta) {
+    return [NOMBRE[origen]].concat(ruta.pasos.map(function (p) { return "→ " + NOMBRE[p.hasta] + " (" + MOV[p.movimiento] + ")"; })).join(" ");
+  }
+
+  function render() { renderBoard(); renderReading(); }
+
+  var sel = $("preset");
+  sel.appendChild(new Option("un matema del cuadro…", ""));
+  M.ESTRUCTURAS.forEach(function (e) { sel.appendChild(new Option(NOMBRE[e] + (M.esVirus(e) ? " (virus)" : " (discurso)"), e)); });
+  sel.addEventListener("change", function () {
+    if (!sel.value) return;
+    board = Object.assign({}, M.MATEMAS[sel.value]); picked = null; sel.value = ""; persist(); render();
+  });
+  $("clear").addEventListener("click", function () { board = { agente: null, otro: null, verdad: null, produccion: null }; picked = null; persist(); render(); });
+  render();
+
+  /* ---------- Bitácora ---------- */
+  var fecha = new Intl.DateTimeFormat("es-AR", { day: "2-digit", month: "short", year: "numeric" });
+  function fichas(o) { return o && ORDEN.every(function (l) { return typeof o[l] === "string"; }) ? o : null; }
+  function texto(v, max) { return typeof v === "string" ? v.slice(0, max || 400) : ""; }
+
+  function entry(d) {
+    var box = el("div", "entry");
+    var top = el("div", "top");
+    var t = Date.parse(d.fecha);
+    top.appendChild(el("span", "when", isNaN(t) ? "sin fecha" : fecha.format(new Date(t))));
+    top.appendChild(el("span", "scene", texto(d.escena) || "Práctica sin descripción"));
+    box.appendChild(top);
+    var propia = fichas(d.propia), ref = fichas(d.referencia), cmp = null;
+    if (propia && ref && M.validarMatema(ref).ok) { try { cmp = M.compararLectura(propia, ref); } catch (e) {} }
+    var marks = el("div", "marks");
+    if (ref) { var vr = M.validarMatema(ref); if (vr.ok) marks.appendChild(el("span", "mark", NOMBRE[vr.estructura])); }
+    if (cmp) ORDEN.forEach(function (l) {
+      var hit = cmp.aciertos.indexOf(l) >= 0;
+      marks.appendChild(el("span", "mark " + (hit ? "hit" : "miss"), CAS[l].nombre + " " + (hit ? "coincide" : "difiere")));
+    });
+    if (typeof d.nivel === "number") marks.appendChild(el("span", "mark", "Nivel " + d.nivel));
+    if (texto(d.aterrizaje)) marks.appendChild(el("span", "mark", "Aterrizó en " + texto(d.aterrizaje, 40)));
+    if (marks.childNodes.length) box.appendChild(marks);
+    var f = d.formulacion;
+    if (f && typeof f === "object") {
+      var dl = el("dl", "formula");
+      [["a", "a", "f-a"], ["S2", "S2", "f-S2"], ["sujeto", "$", "f-suj"], ["S1", "S1", "f-S1"]].forEach(function (k) {
+        var val = texto(f[k[0]]); if (!val) return;
+        dl.appendChild(el("dt", k[2], k[1])); dl.appendChild(el("dd", null, val));
+      });
+      if (dl.childNodes.length) box.appendChild(dl);
+    }
+    if (texto(d.notas)) box.appendChild(el("p", "note", texto(d.notas, 600)));
+    return { node: box, cmp: cmp };
+  }
+
+  function renderLog(docs, stale) {
+    var log = $("log"), sum = $("summary"); log.textContent = ""; sum.textContent = "";
+    if (!docs.length) {
+      sum.hidden = true;
+      log.appendChild(el("p", "empty", "Todavía no hay prácticas. Pedile a Claude “practiquemos” con el tutor de discursos, y la primera va a aparecer acá."));
+      return;
+    }
+    var cmps = [];
+    docs.forEach(function (d) { var en = entry(d); log.appendChild(en.node); if (en.cmp) cmps.push(en.cmp); });
+    if (stale) log.appendChild(el("p", "note", "Puede estar desactualizada: todavía no hubo respuesta del servidor."));
+    if (cmps.length) {
+      var p = M.resumirProgreso(cmps);
+      var add = function (big, small, weak) { var s = el("div", "stat" + (weak ? " weak" : "")); s.appendChild(el("b", null, big)); s.appendChild(el("span", null, small)); sum.appendChild(s); };
+      add(String(p.practicas), p.practicas === 1 ? "práctica comparada" : "prácticas comparadas");
+      add(p.estructurasAcertadas + " de " + p.practicas, "estructura acertada");
+      ORDEN.forEach(function (l) { add(p.porLugar[l].aciertos + " de " + p.porLugar[l].de, CAS[l].nombre + (p.lugarMasDebil === l ? " · el más flojo" : ""), p.lugarMasDebil === l); });
+      sum.hidden = false;
+    } else sum.hidden = true;
+  }
+
+  function logState(msg) { var log = $("log"); log.textContent = ""; log.appendChild(el("p", "empty", msg)); $("summary").hidden = true; }
+
+  var use = window.claude && window.claude.use ? window.claude.use("db") : Promise.resolve(null);
+  use.then(function (db) {
+    if (!db) { logState("La bitácora se ve al abrir este tablero desde tu cuenta de Claude."); return; }
+    var got = false;
+    var timer = setTimeout(function () { if (!got) logState("No se pudo leer la bitácora todavía. Se va a mostrar sola cuando haya conexión."); }, 10000);
+    db.collection("practicas").orderBy("fecha", "desc").limit(200).onSnapshot(function (snap) {
+      got = true;
+      if (!snap.metadata.fromCache) clearTimeout(timer);
+      renderLog(snap.docs.map(function (d) { return d.data() || {}; }), snap.metadata.fromCache);
+    }, function () { clearTimeout(timer); logState("La bitácora no está disponible en esta vista."); });
+  }).catch(function () { logState("La bitácora no está disponible en esta vista."); });
+})();
+</script>
