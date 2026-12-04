@@ -1,85 +1,113 @@
 ---
 name: marco-discursos
-description: Marco compartido de discursos y virus discursivos (lugares, fichas, cuadro de matemas, 2×2 de la demanda) y formato del análisis. Cargar antes de analizar, enseñar o discutir una escena con esta lógica.
+description: Marco compartido de discursos, virus discursivos y derivas (fichas, casilleros, matemas, demandas cruzadas, cadena de derivas) y formato del análisis. Cargar antes de analizar, enseñar o discutir una situación con esta lógica.
 ---
 
-# Marco de discursos y virus
+# Marco de discursos, virus y derivas
 
-Quien analiza una escena con esta lógica, sea el tutor, la segunda lectura o el fiscal, usa este marco y este formato.
+Quien analiza una situación con esta lógica, sea el tutor, la segunda lectura o el fiscal, usa este marco y este formato.
 
-## Regla de lectura
+**Fuente.** El marco sale del material del usuario, "Discursos, virus y derivas". Si algo de acá choca con ese material o con lo que el usuario dice, mandan ellos. `referencia.md`, en esta misma carpeta, separa qué viene del material, qué es Lacan estándar y qué es lectura agregada.
 
-**Se lee la estructura, no la intención.** Los virus son procesos inconscientes del discurso entre las personas; nadie los ejecuta de manera deliberada. No se funda un análisis en lo que alguien sabía, quería o planeaba, ni se atribuye mala fe. Solo cuenta lo observable: qué se dice, qué pasa después y qué ficha queda en cada casillero. Lo que se analiza es el discurso, no la persona.
+## Reglas de lectura
 
-Frases como "lo hace a propósito", "sabe que", "quiere que", "es una excusa" o "manipula" hacen que el script rechace el análisis.
+1. **Se lee la estructura, no la intención.** Los virus son procesos inconscientes del discurso; nadie los ejecuta de manera deliberada. No se funda un análisis en lo que alguien sabía, quería o planeaba. Lo que se analiza es el discurso, no la persona. Frases como "lo hace a propósito", "sabe que", "es una excusa" o "manipula" hacen que el script rechace el análisis.
+2. **El virus se lee primero en uno mismo.** El inconsciente es el discurso del Otro, que agencia en mí y me funciona como verdad: me pongo a producir el objeto que confirma esa verdad. La pregunta de fondo no es "qué me hace el otro" sino "en qué quedé pegado yo, qué me puse a producir".
+3. **Jamás una conducta resuelve una demanda.** El virus dicta el objeto que "hace falta". Producirlo no lo resuelve: hay que ver qué originó la demanda e ir a la causa.
 
-## Casilleros y fichas
+## Fichas
+
+| Ficha | Qué es |
+| --- | --- |
+| `$` | El sujeto, dividido entre dos polos. Ir más allá del yo |
+| `S1` | El significante amo: la palabra clave que marca el rumbo. Uno va adonde dice, no adonde imagina que dice |
+| `S2` | El saber: el molde donde se inserta la cuestión para que parezca otra cosa. Significante secundario |
+| `a` | El objeto que se persigue como primario e inalcanzable. Para qué hablamos |
+
+El orden de las fichas es siempre el mismo: a, $, S1, S2, en ronda. En un discurso se conserva; en un virus está alterado.
+
+## Casilleros
 
 ```
-AGENTE      OTRO
+AGENTE      OTRO          ← manifiesto
 ------  →  --------
-VERDAD     PRODUCCIÓN
+VERDAD     PRODUCCIÓN     ← oculto
 ```
 
-Los cuatro casilleros son fijos: agente, otro, producción y verdad. Notación: `agente/verdad → otro/producción`. Las fichas son `S1`, `S2`, `a` y `$`, una sola vez cada una. La situación es la escena donde surge la interacción.
+| Casillero | Coordenada | Registro | Qué pasa ahí |
+| --- | --- | --- | --- |
+| Agente | Adonde | Real | Lo que se pone acá manda: todo lo demás queda supeditado |
+| Otro | Por donde | Imaginario | Lo que cae acá no trae lo que se quiere, porque eso hay que producirlo |
+| Verdad | Desde donde | Simbólico | Lo oculto a partir de lo cual se ordena todo. De esto depende la producción |
+| Producción | Resultado | | Lo que se produce. En el material figura como "producto" |
 
-En el JSON la clave de la producción es `produccion`, y el objeto que agrupa los cuatro casilleros se llama `lugares`.
+Los cuatro casilleros son fijos. Notación: `agente/verdad → otro/producción`. En el JSON la clave es `produccion` y el objeto que agrupa los cuatro se llama `lugares`.
 
-Lectura de los casilleros como demanda (hipótesis de trabajo, a validar contra el material):
+## Los cuatro discursos
 
-- **Agente:** lo que se dice, la demanda explícita.
-- **Verdad:** lo que la contradice, el hecho de signo opuesto, tapado.
-- **Otro:** el casillero donde queda puesto B.
-- **Producción:** lo que B se lleva, o lo que A extrae.
+| Discurso | Matema | Lectura |
+| --- | --- | --- |
+| amo | `S1/$ → S2/a` | Mando, y hago que el otro, desde su saber, trabaje para producir el objeto. El sujeto queda oculto |
+| universitario | `S2/S1 → a/$` | Yo soy el que sabe y pongo al otro en lugar de objeto. La verdad es que el que sabe se pone de amo |
+| histerico | `$/a → S1/S2` | Me declaro en falta y pongo al otro de amo, creyendo que sabe producir lo que quiero. Insatisfacción permanente |
+| iniciado (analítico) | `a/S2 → $/S1` | Me reconozco como objeto al inicio y busco llegar a sujeto, ordenando mis propios significantes. La verdad es un saber que se puede interrogar. Es el único que establece una falta no imaginaria |
 
-## El cuadro: los ocho matemas válidos
+Giran en este orden: amo → histerico → iniciado → universitario → amo.
 
-| Discurso base | Matema | Su virus (mismo agente) | Matema | Virus por inversión |
+## Los cuatro virus
+
+Un discurso se transforma en virus cuando todo cambia pero uno sigue aferrado al mismo Adonde del Otro. **El agente queda en su lugar y las otras tres fichas giran:** lo que estaba en el otro cae a la verdad. Otro y agente quedan indiferenciados. Todo virus es contingente y siempre intenta entrar por lo que NO.
+
+| Virus | Matema | Discurso base | Tipo | Lectura |
 | --- | --- | --- | --- | --- |
-| amo | `S1/$ → S2/a` | cinico | `S1/S2 → a/$` | canalla |
-| universitario | `S2/S1 → a/$` | newAge | `S2/a → $/S1` | cinico |
-| histerico | `$/a → S1/S2` | canalla | `$/S1 → S2/a` | estafatonto |
-| iniciado (analítico) | `a/S2 → $/S1` | estafatonto | `a/$ → S1/S2` | newAge |
+| cinico | `S1/S2 → a/$` | amo | otro al otro | Decide sobre la realidad del otro y lo toma como objeto, apoyado en un saber que le es dado. No cumple su palabra |
+| newAge | `S2/a → $/S1` | universitario | Otro al Otro | Cree que el camino es saber, y hace creer que producir ese objeto es evolucionar. No recorre: espera la revelación |
+| canalla | `$/S1 → S2/a` | histerico | Otro al otro | El sujeto en falta se apoya en verdad en el lugar de amo, y hace que el otro, que sabe, produzca el objeto. No recuerda, no reconoce deuda ni culpa |
+| estafatonto | `a/$ → S1/S2` | iniciado | otro al Otro | El agente es objeto de un amo que "sabe". Hay que curarse del tonto en uno. Es el que muta más fácil |
 
-Cualquier otra combinación no existe.
+### Demandas cruzadas
 
-## El 2×2 de la demanda (solo para virus)
-
-A es quien enuncia, B a quien se dirige, x el objeto en juego.
-
-| | `NO_SI`: prohíbo lo que ocurre | `SI_NO`: exijo lo que no ocurre |
+| Virus | Polaridad | Las dos variantes |
 | --- | --- | --- |
-| `A_a_B`: x va de A a B | cinico: te prohíbo recibir lo que te doy | estafatonto: te exijo que me pidas lo que no te voy a dar |
-| `B_a_A`: x va de B a A | canalla: te prohíbo darme lo que te exijo | newAge: te exijo que me des lo que no me vas a dar |
+| cinico | NO/SÍ | Te demando que NO recibas lo que SÍ te doy · lo que SÍ me demandás |
+| canalla | NO/SÍ | Te demando que NO me des lo que SÍ te demando · lo que SÍ me das |
+| estafatonto | SÍ/NO | Te demando que SÍ me demandes lo que NO te voy a dar · lo que NO me vas a recibir |
+| newAge | SÍ/NO | Te demando que SÍ me des lo que NO me vas a dar · lo que NO te voy a recibir |
 
-Los virus se leen en dos tiempos: primero se dice, después pasa lo contrario. Sin el "después" no hay virus que leer.
+En el JSON: cinico `A_a_B` + `NO_SI`; estafatonto `A_a_B` + `SI_NO`; canalla `B_a_A` + `NO_SI`; newAge `B_a_A` + `SI_NO`.
 
-## Discurso o virus
+### Marcas para detectarlos
 
-Un virus y un discurso pueden compartir medio matema. Para distinguirlos se escribe la versión sana y se compara con lo que pasó:
+Sirven para escuchar; no reemplazan poner las fichas.
 
-- **Discurso base** (mismo agente): el mismo punto de partida, sin la trampa. Es la versión sana del virus.
-- **Por inversión** (agente ↔ verdad): la misma escena con lo tapado a la vista. Sirve para contrastar; no es la solución.
+| Virus | Con lo que NO | Con el afecto | Con el tiempo |
+| --- | --- | --- | --- |
+| canalla | Lo encarna | Lo pone como verdad: cree tener un lugar por lo que siente | Cree que lo deja en el pasado |
+| newAge | No lo considera | Producir es sentir: si lo siento, ya lo logré | Justifica por lo que pasó |
+| cinico | Lo sigue generando | Lo aparenta para lograr lo que quiere | Lo patea al futuro |
+| estafatonto | Lo defiende | Maneja al otro con el afecto: le dice qué sentir | Lo cambia en el presente |
 
-Si la escena real no se distingue de la versión sana, es discurso y no virus.
+## Solución y derivas
 
-## Salida
+**Un virus se resuelve llevándolo a su discurso base, y solo a ese.** Una vez detectado hay que frenarlo, porque si no abre la puerta a otros virus.
 
-**Regla: un virus siempre se soluciona yendo a su discurso base, no a cualquier discurso.** El discurso base es el que comparte el agente con el virus.
+Si no se resuelve, deriva en dos pasos:
 
-| Virus | Discurso base | Qué cambia al llegar (lectura a validar) |
-| --- | --- | --- |
-| cinico | amo | Quien manda da una orden clara, sin contradecirla con lo que hace |
-| canalla | histerico | Quien habla dice su falta en serio, sin orden escondida debajo |
-| estafatonto | iniciado | El objeto se pone en juego para que el otro hable, sin promesa que no se cumple |
-| newAge | universitario | El saber se declara, con contenido que se puede enseñar y verificar |
+1. **Deriva intrapersonal:** agente y verdad se intercambian; otro y producción quedan. Se cae en otro discurso, que no es el base.
+2. **Deriva interpersonal:** de ahí se pasa a un segundo virus. Entre el discurso base y ese segundo virus cambia todo menos la verdad.
 
-La salida tiene dos niveles:
+| Discurso base (solución) | Virus | Discurso deriva | Segundo virus |
+| --- | --- | --- | --- |
+| amo | cinico | universitario | estafatonto |
+| universitario | newAge | falso iniciado | canalla |
+| histerico | canalla | amo | newAge |
+| iniciado | estafatonto | histerico | cinico |
 
-1. **Aterrizaje en el discurso base.** Disuelve el virus y alcanza para la vida diaria.
-2. **Discurso analítico**, el iniciado: la resolución final. Desde el discurso base se llega girando: amo → histerico → iniciado → universitario → amo. Girar hacia atrás está permitido, pero exige tener mucho más clara la lógica: hay que fundamentarlo en la escena. La ruta la calcula el script.
+Las derivas van de a pares: canalla y new age derivan uno en el otro, y lo mismo cínico y estafatonto.
 
-La movida de salida no la hace siempre quien enuncia: muchas veces la hace B, cambiando su propia posición. Y recién se puede hacer en el segundo tiempo, cuando ya apareció lo contrario de lo dicho. Desde B, agenciar el `a` es poner lado a lado lo que se dijo y lo que pasó, y preguntar, sin agregar saber propio: ni afirmación, ni diagnóstico, ni justificación.
+**El discurso deriva no es una versión sana.** Llevar un canalla al amo, por ejemplo consiguiendo que el otro dé una orden clara, no lo resuelve: es su deriva y abre un new age. El script lo verifica con `aterrizaje <virus> <discurso>`.
+
+Más allá del discurso base, la resolución de fondo es el discurso analítico, el iniciado. Desde el base se llega girando; girar hacia atrás está permitido, pero exige tener mucho más clara la lógica.
 
 ## Formato del análisis
 
@@ -89,9 +117,9 @@ JSON, sin texto alrededor:
 {
   "demanda": { "direccion": "A_a_B", "polaridad": "SI_NO" },
   "lugares": {
-    "agente":   { "ficha": "a",  "enEscena": "qué es en esta escena", "porQue": "por qué esa ficha va ahí" },
-    "verdad":   { "ficha": "$",  "enEscena": "...", "porQue": "..." },
-    "otro":     { "ficha": "S1", "enEscena": "...", "porQue": "..." },
+    "agente":     { "ficha": "a",  "enEscena": "qué es en esta situación", "porQue": "por qué esa ficha va ahí" },
+    "verdad":     { "ficha": "$",  "enEscena": "...", "porQue": "..." },
+    "otro":       { "ficha": "S1", "enEscena": "...", "porQue": "..." },
     "produccion": { "ficha": "S2", "enEscena": "...", "porQue": "..." }
   }
 }
@@ -100,4 +128,9 @@ JSON, sin texto alrededor:
 - Si se sostiene un **virus**, `demanda` lleva dirección y polaridad, y tienen que coincidir con las fichas.
 - Si se sostiene un **discurso**, `demanda` es `null`.
 - **No se escribe el nombre** del virus o discurso: lo deriva el script desde las fichas.
-- `enEscena` cita o describe algo concreto de la escena. Repetir la definición de la ficha no sirve.
+- `enEscena` cita o describe algo concreto de la situación. Repetir la definición de la ficha no sirve.
+
+## Pendientes del marco
+
+- **Estafatonto moderno** (`a/$ → S2/S1`, "el saber esconde un amo"): el material lo trae como variante. El script todavía no lo reconoce y lo rechaza.
+- **Giros peirceanos y cuadrantes** (posible, imposible, contingente, necesario): están en el material, pero no están incorporados al procedimiento.
