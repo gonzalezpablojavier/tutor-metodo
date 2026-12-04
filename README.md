@@ -22,7 +22,8 @@ Requiere Node 20 o superior. No hace falta instalar nada para practicar.
 | `.claude/skills/marco-discursos/` | El marco y el formato del análisis |
 | `.claude/agents/segunda-lectura.md` | Lector independiente, no ve la respuesta de quien practica |
 | `.claude/agents/fiscal.md` | Contradice la lectura de quien practica |
-| `src/marco/` | Cuadro, 2×2, vecino, inversión, giro, validación y rutas |
+| `src/marco/` | Cuadro, demandas, pasaje a virus, derivas, giro, validación y rutas |
+| `.claude/skills/marco-discursos/referencia.md` | De dónde sale cada parte del marco |
 | `src/tribunal/` | Validación de análisis, comparación lugar por lugar y progreso |
 | `practicas/` | Registro personal. No se versiona |
 
@@ -45,6 +46,7 @@ npm run build:cli
 
 - `src/tribunal/conteo.ts` (conteo de votos y revisión del juez) quedó sin uso
   al pasar de tribunal a tutor. Está testeado; borrarlo si el tribunal no vuelve.
-- La lectura de los lugares como demanda es una hipótesis sin validar contra el material.
+- El estafatonto moderno (`a/$ → S2/S1`) figura en el material y el script lo rechaza.
+- Los giros peirceanos del material no están incorporados.
 - La lectura de referencia de la escena 4 del banco (el plato) no fue revisada.
 - En el JSON, el objeto con los cuatro casilleros se sigue llamando `lugares`.

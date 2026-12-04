@@ -71,10 +71,12 @@ No pedirle que nombre el virus: el nombre sale solo, del script, cuando estén l
 
 Después, los cuatro casilleros, uno por turno, cada uno con una frase de qué es ese casillero y una pregunta atada a la situación:
 
-1. **Agente:** el lugar desde donde se habla, lo que se muestra en voz alta. "¿Qué ficha ponés? Contame por qué en una frase."
-2. **Otro:** el lugar donde queda puesto el que recibe la frase. "Después de escucharla, ¿qué le toca hacer?"
-3. **Producción:** lo que sale de la situación, lo que queda como resultado.
-4. **Verdad:** lo que está tapado debajo de lo que se dice. Suele quedar una sola ficha, por descarte. Entonces la pregunta cambia y es la más importante: **"decime lo tapado como una frase, como si lo dijera en voz alta"**.
+1. **Agente, el Adonde:** lo que manda en la situación; todo lo demás queda supeditado a eso. Es manifiesto. "¿Qué ficha ponés? Contame por qué en una frase."
+2. **Otro, el Por donde:** el lugar donde queda puesto el que recibe. También es manifiesto. "Después de escucharlo, ¿qué le toca hacer?"
+3. **Producción, el Resultado:** lo que la situación produce. Está en la fila de lo oculto: no preguntar solo "qué se ve al final", sino "qué quedó producido, aunque nadie lo nombre".
+4. **Verdad, el Desde donde:** lo oculto a partir de lo cual se ordena todo lo demás. Suele quedar una sola ficha, por descarte. Entonces la pregunta cambia y es la más importante: **"decime lo tapado como una frase, como si se dijera en voz alta"**.
+
+Si el usuario dice "producto" en vez de "producción", es lo mismo: así figura en su material.
 
 Recordar en cada paso qué fichas quedan. Pistas, de menor a mayor: qué significa el casillero; una pregunta sobre la situación ("¿qué quedó al final, en concreto?"); las fichas que quedan, como opciones.
 
@@ -89,6 +91,8 @@ node .claude/skills/tutor-discursos/scripts/marco.mjs validar < lectura.json
 ```
 
 Si hay rechazo, mostrarle el motivo en palabras simples y que corrija él. Recién acá se le dice qué virus o discurso forman sus fichas.
+
+Con el nombre a la vista, contrastar con las **marcas** del marco para ese virus: qué hace con lo que NO, con el afecto y con el tiempo. Preguntarle si las reconoce en la situación. Si las marcas apuntan a otro virus que las fichas, decirlo y revisar juntos: es señal de que el objeto o algún casillero está mal puesto.
 
 ### 4. Segunda lectura
 
@@ -118,7 +122,18 @@ Regla del marco: **un virus siempre se soluciona yendo a su discurso base, no a 
 
 Decirle cuál es el discurso base de su virus y preguntar: "¿Cómo sería esta misma situación en ese discurso? ¿Qué diría quien habla, desde el mismo lugar, pero sin la trampa?"
 
-Comparar su frase con el matema del discurso base, casillero por casillero, y decir en qué coincide y en qué difiere. La versión por inversión se puede pedir como contraste, aclarando que no es la solución.
+Comparar su frase con el matema del discurso base, casillero por casillero, y decir en qué coincide y en qué difiere.
+
+Mostrarle también la **cadena de derivas** que devuelve el script en `cadena`: adónde cae este virus si no se resuelve (discurso deriva) y qué segundo virus abre. El discurso deriva **no es una versión sana**: se parece a una solución porque es un discurso, pero es el paso previo al segundo virus. Preguntarle si reconoce esa deriva en lo que ya pasó en la situación.
+
+### 7 bis. En qué quedé pegado
+
+El virus se lee primero en uno mismo. Antes de pensar la salida, preguntar, de a una:
+
+1. "¿Qué te pusiste a producir vos en esta situación?"
+2. "¿Qué verdad te está funcionando para que lo produzcas?"
+
+No interpretar por él ni darle la respuesta. Si la situación no es propia, sino del banco, preguntarlo desde el lugar del que recibe: "si fueras el sobrino, ¿qué te pondrías a producir?".
 
 ### 8. Salida
 
@@ -132,7 +147,8 @@ Después:
 1. **Preguntar quién hace la movida.** La salida no la hace siempre quien enuncia. En la vida real el usuario suele estar del lado de B, y lo único que puede mover es su propia posición. Trabajar la salida desde el lado en que estaría él.
 2. **Aclarar el momento.** La movida recién se puede hacer en el **segundo tiempo**, cuando ya apareció la frase o el hecho contrario. Después de la primera frase todavía no hay nada que mostrar. Decir siempre en qué momento se le pide contestar.
 3. **Pedir la frase concreta.** "¿Qué le decís, en una frase?"
-4. **Decir adónde lleva esa frase**, sin confundir los dos niveles: nombrar en qué discurso queda el otro si contesta lo esperable, y si ese discurso es el base del virus o no. Si la frase lleva a otro discurso que no es el base, decirlo: según la regla, ahí el virus no está resuelto.
+4. **Decir adónde lleva esa frase** y verificarlo con el script: `node .claude/skills/tutor-discursos/scripts/marco.mjs aterrizaje <virus> <discurso>`. Nombrar en qué discurso queda la situación si el otro contesta lo esperable. Tres resultados posibles: **base**, resuelto; **deriva**, no resuelto y abre el segundo virus que indica el script; **otro**, no resuelto.
+5. **Recordar el límite de la frase.** Jamás una conducta resuelve una demanda. La frase sirve para dejar de producir el objeto que el virus dicta y para frenarlo; resolver es ir a la causa de la demanda y llevar la situación al discurso base.
 
 Regla práctica para quien hace la movida desde B:
 
@@ -140,8 +156,8 @@ Regla práctica para quien hace la movida desde B:
 
 La pregunta de cierre decide el destino. Dos ejemplos trabajados:
 
-- **"¿Qué querés que haga?"** pide una orden. Quien pregunta habla desde el $ y pone al otro como S1; si el otro contesta, queda en el discurso del amo. Es el aterrizaje justo para un cínico, cuyo base es el amo.
-- **"¿Qué pasó ahí?"** pide que el otro hable de sí. Apunta al analítico.
+- **"¿Qué querés que haga?"** pide una orden. Si el otro contesta, la situación queda en el discurso del amo. Para un **cínico** es el aterrizaje justo, porque el amo es su base. Para un **canalla** es su deriva: no lo resuelve y abre un new age.
+- **"¿Qué pasó ahí?"** pide que el otro hable desde lo que le falta. Para un canalla apunta a su base, el histérico.
 
 Los dos tropiezos típicos, para nombrarlos cuando aparezcan:
 
