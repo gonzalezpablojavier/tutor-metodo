@@ -1,15 +1,14 @@
 import { esVirus, type Discurso, type Estructura } from './cuadro.js';
 import {
   discursoAnterior,
-  discursoPorInversion,
+  discursoBase,
   discursoSiguiente,
-  discursoVecino,
 } from './operaciones.js';
 
 /** Toda resolución apunta al discurso analítico. */
 export const DESTINO: Discurso = 'iniciado';
 
-export type Movimiento = 'vecino' | 'inversion' | 'giro' | 'giroAtras';
+export type Movimiento = 'base' | 'giro' | 'giroAtras';
 
 export interface Paso {
   readonly movimiento: Movimiento;
@@ -24,6 +23,8 @@ export interface Ruta {
 }
 
 export interface RutasAlAnalitico {
+  /** Primer nivel de la salida: el discurso base del virus. null si el origen ya es un discurso. */
+  readonly discursoBase: Discurso | null;
   /** La ruta más corta. Ante empate, gana la que no gira hacia atrás. */
   readonly corta: Ruta;
   /** Solo si la corta gira hacia atrás: la ruta sin ese giro, más larga. */
@@ -32,10 +33,8 @@ export interface RutasAlAnalitico {
 
 function movimientosDesde(e: Estructura, permitirGiroAtras: boolean): Paso[] {
   if (esVirus(e)) {
-    return [
-      { movimiento: 'vecino', desde: e, hasta: discursoVecino(e) },
-      { movimiento: 'inversion', desde: e, hasta: discursoPorInversion(e) },
-    ];
+    // Regla: un virus se resuelve yendo a su discurso base, no a cualquiera.
+    return [{ movimiento: 'base', desde: e, hasta: discursoBase(e) }];
   }
   const pasos: Paso[] = [{ movimiento: 'giro', desde: e, hasta: discursoSiguiente(e) }];
   if (permitirGiroAtras) {
@@ -70,8 +69,10 @@ export function rutasAlAnalitico(origen: Estructura): RutasAlAnalitico {
   const adelante = rutaMasCorta(origen, false);
   const libre = rutaMasCorta(origen, true);
 
+  const base = esVirus(origen) ? discursoBase(origen) : null;
+
   if (libre.pasos.length < adelante.pasos.length) {
-    return { corta: libre, alternativaAdelante: adelante };
+    return { discursoBase: base, corta: libre, alternativaAdelante: adelante };
   }
-  return { corta: adelante };
+  return { discursoBase: base, corta: adelante };
 }

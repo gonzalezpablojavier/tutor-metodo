@@ -56,9 +56,10 @@ export function virusPorInversion(d: Discurso): Virus {
   return comoVirus(invertir(MATEMAS[d]), `la inversión de ${d}`);
 }
 
-export function discursoVecino(v: Virus): Discurso {
+/** El discurso base de un virus: el que comparte su agente. Es el único al que el virus se resuelve. */
+export function discursoBase(v: Virus): Discurso {
   const d = DISCURSOS.find((candidato) => virusVecino(candidato) === v);
-  if (!d) throw new Error(`El cuadro es inconsistente: ${v} no tiene discurso vecino`);
+  if (!d) throw new Error(`El cuadro es inconsistente: ${v} no tiene discurso base`);
   return d;
 }
 

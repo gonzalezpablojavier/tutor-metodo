@@ -7,7 +7,7 @@ import {
   discursoAnterior,
   discursoPorInversion,
   discursoSiguiente,
-  discursoVecino,
+  discursoBase,
   escribirMatema,
   girar,
   girarAtras,
@@ -25,7 +25,7 @@ describe('vecino (mismo agente)', () => {
     ['iniciado', 'estafatonto'],
   ] as const)('%s ↔ %s', (discurso, virus) => {
     expect(virusVecino(discurso)).toBe(virus);
-    expect(discursoVecino(virus)).toBe(discurso);
+    expect(discursoBase(virus)).toBe(discurso);
     expect(MATEMAS[discurso].agente).toBe(MATEMAS[virus].agente);
   });
 });

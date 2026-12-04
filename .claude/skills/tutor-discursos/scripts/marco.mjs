@@ -66,9 +66,6 @@ function virusPorDemanda({ direccion, polaridad }) {
 }
 
 // src/marco/operaciones.ts
-function invertir(m) {
-  return { ...m, agente: m.verdad, verdad: m.agente };
-}
 function girar(m) {
   return { agente: m.verdad, otro: m.agente, produccion: m.otro, verdad: m.produccion };
 }
@@ -95,13 +92,10 @@ function comoDiscurso(m, origen) {
 function virusVecino(d) {
   return comoVirus(enfermar(MATEMAS[d]), `el vecino de ${d}`);
 }
-function discursoVecino(v) {
+function discursoBase(v) {
   const d = DISCURSOS.find((candidato) => virusVecino(candidato) === v);
-  if (!d) throw new Error(`El cuadro es inconsistente: ${v} no tiene discurso vecino`);
+  if (!d) throw new Error(`El cuadro es inconsistente: ${v} no tiene discurso base`);
   return d;
-}
-function discursoPorInversion(v) {
-  return comoDiscurso(invertir(MATEMAS[v]), `la inversi\xF3n de ${v}`);
 }
 function discursoSiguiente(d) {
   return comoDiscurso(girar(MATEMAS[d]), `el giro de ${d}`);
@@ -146,10 +140,7 @@ function validarMatema(lugares) {
 var DESTINO = "iniciado";
 function movimientosDesde(e, permitirGiroAtras) {
   if (esVirus(e)) {
-    return [
-      { movimiento: "vecino", desde: e, hasta: discursoVecino(e) },
-      { movimiento: "inversion", desde: e, hasta: discursoPorInversion(e) }
-    ];
+    return [{ movimiento: "base", desde: e, hasta: discursoBase(e) }];
   }
   const pasos = [{ movimiento: "giro", desde: e, hasta: discursoSiguiente(e) }];
   if (permitirGiroAtras) {
@@ -179,10 +170,11 @@ function rutaMasCorta(origen, permitirGiroAtras) {
 function rutasAlAnalitico(origen) {
   const adelante = rutaMasCorta(origen, false);
   const libre = rutaMasCorta(origen, true);
+  const base = esVirus(origen) ? discursoBase(origen) : null;
   if (libre.pasos.length < adelante.pasos.length) {
-    return { corta: libre, alternativaAdelante: adelante };
+    return { discursoBase: base, corta: libre, alternativaAdelante: adelante };
   }
-  return { corta: adelante };
+  return { discursoBase: base, corta: adelante };
 }
 
 // src/tribunal/analisis.ts

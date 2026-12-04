@@ -7,7 +7,7 @@ export {
   enfermar,
   virusVecino,
   virusPorInversion,
-  discursoVecino,
+  discursoBase,
   discursoPorInversion,
   discursoSiguiente,
   discursoAnterior,

@@ -16,7 +16,7 @@ describe('validarAnalisis', () => {
   it('acepta un virus con su demanda y devuelve la ruta', () => {
     const r = validarAnalisis(analisis('newAge', NEW_AGE));
     expect(r).toMatchObject({ ok: true, estructura: 'newAge', tipo: 'virus' });
-    expect(r.ok && r.rutas.corta.pasos).toHaveLength(1);
+    expect(r.ok && r.rutas.discursoBase).toBe('universitario');
   });
 
   it('acepta un discurso sin demanda', () => {
