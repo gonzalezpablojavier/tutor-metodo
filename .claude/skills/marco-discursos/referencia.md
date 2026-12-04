@@ -44,13 +44,14 @@ No encontré fuente pública para esto; se toma tal como lo da el material:
 - El cuadro de dirección (`A_a_B`, `B_a_A`) y polaridad (`NO_SI`, `SI_NO`) como forma de escribir las demandas cruzadas.
 - La fórmula para quien responde desde el lugar del otro: lo que dijo, lo que pasó, pregunta abierta, nada propio en el medio. Sirve para dejar de producir el objeto que el virus dicta; según el material, eso no es todavía resolver.
 - Los dos tropiezos: meter saber propio y obedecer una de las dos mitades.
+- Las cuatro preguntas de la formulación iniciática y los criterios para saber si el S1 es propio. Se apoyan en el párrafo del material sobre el discurso del iniciado, pero la forma de pregunta es agregada.
 - Las lecturas de referencia del banco de escenas.
 - La observación de que las derivas van de a pares (canalla con new age, cínico con estafatonto). Sale de las tablas del material, pero el material no lo dice.
 - Las rutas al analítico calculadas por giros.
 
 ## 5. Del material que no se pudo leer o no se usa
 
-- Los giros peirceanos segundo y tercero: las imágenes son capas superpuestas y no se leen. Del primero se leen los cuadrantes, pero no el procedimiento para "localizar el cuadrante de la situación" y "hacer el cruce".
+- Los giros peirceanos segundo y tercero: las imágenes son capas superpuestas. Se leen los títulos (desocultar y llevar a discurso base; cuartos de giro hasta el discurso iniciado), que se usaron para ordenar la salida en tres movimientos, pero no el detalle. Del primero se leen los cuadrantes, pero no el procedimiento para "localizar el cuadrante de la situación" y "hacer el cruce".
 - Las siglas TEC y RCPP, y expresiones como "replicantes vagabundos": sin definición en el texto.
 - La imagen que asocia cada virus con políticos reales: no se usa. Va contra la regla de leer el discurso y no la persona.
 - Los ejemplos del final del documento (la tía, el regalo, el buzón) fueron escritos por el asistente en una conversación anterior. No cuentan como validación del material.

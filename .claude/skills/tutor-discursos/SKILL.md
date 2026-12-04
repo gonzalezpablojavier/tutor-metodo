@@ -135,42 +135,68 @@ El virus se lee primero en uno mismo. Antes de pensar la salida, preguntar, de a
 
 No interpretar por él ni darle la respuesta. Si la situación no es propia, sino del banco, preguntarlo desde el lugar del que recibe: "si fueras el sobrino, ¿qué te pondrías a producir?".
 
-### 8. Salida
+### 8. Salida, en tres movimientos
 
-Correr `node .claude/skills/tutor-discursos/scripts/marco.mjs ruta <estructura>` y mostrar los dos niveles:
+Correr `node .claude/skills/tutor-discursos/scripts/marco.mjs ruta <estructura>`. La salida sigue los tres giros del material; frenar el virus o darle respuesta no alcanza: **la formulación tiene que llegar al discurso iniciático**.
 
-- **Nivel 1, aterrizaje:** llegar al discurso base. Disuelve el virus y alcanza para la vida diaria.
-- **Nivel 2, analítico:** desde el discurso base, girar hasta el iniciado. Es la resolución final.
+| Movimiento | Qué se hace | Dónde queda la situación |
+| --- | --- | --- |
+| 1. Localizar | Detectar el virus y su cadena | Ya hecho en los pasos 2 a 7 |
+| 2. Desocultar | Sacar a la vista la demanda cruzada y llevar la situación al discurso base | Discurso base |
+| 3. Formular | Girar hasta el iniciado y formular desde ahí, en primera persona | Discurso iniciado |
 
-Después:
+#### Movimiento 2: desocultar y llevar al discurso base
 
-1. **Preguntar quién hace la movida.** La salida no la hace siempre quien enuncia. En la vida real el usuario suele estar del lado de B, y lo único que puede mover es su propia posición. Trabajar la salida desde el lado en que estaría él.
-2. **Aclarar el momento.** La movida recién se puede hacer en el **segundo tiempo**, cuando ya apareció la frase o el hecho contrario. Después de la primera frase todavía no hay nada que mostrar. Decir siempre en qué momento se le pide contestar.
-3. **Pedir la frase concreta.** "¿Qué le decís, en una frase?"
-4. **Decir adónde lleva esa frase** y verificarlo con el script: `node .claude/skills/tutor-discursos/scripts/marco.mjs aterrizaje <virus> <discurso>`. Nombrar en qué discurso queda la situación si el otro contesta lo esperable. Tres resultados posibles: **base**, resuelto; **deriva**, no resuelto y abre el segundo virus que indica el script; **otro**, no resuelto.
-5. **Recordar el límite de la frase.** Jamás una conducta resuelve una demanda. La frase sirve para dejar de producir el objeto que el virus dicta y para frenarlo; resolver es ir a la causa de la demanda y llevar la situación al discurso base.
+1. **Preguntar quién hace la movida.** En la vida real el usuario suele estar del lado del que recibe, y lo único que puede mover es su propia posición.
+2. **Aclarar el momento.** Recién se puede hacer en el **segundo tiempo**, cuando ya apareció la frase o el hecho contrario. Decir siempre en qué momento se le pide contestar.
+3. **Pedir la frase concreta.** Herramienta para desocultar la demanda:
 
-Regla práctica para quien hace la movida desde B:
+   > **Lo que dijo, lo que pasó, y una pregunta abierta. Nada tuyo en el medio.**
 
-> **Lo que dijo, lo que pasó, y una pregunta abierta. Nada tuyo en el medio.**
+   Pone lado a lado el NO y el SÍ de la demanda cruzada.
+4. **Verificar adónde lleva**, con `node .claude/skills/tutor-discursos/scripts/marco.mjs aterrizaje <virus> <discurso>`: **base**, se puede seguir; **deriva**, no resuelve y abre el segundo virus que indica el script; **otro**, no resuelve.
 
 La pregunta de cierre decide el destino. Dos ejemplos trabajados:
 
-- **"¿Qué querés que haga?"** pide una orden. Si el otro contesta, la situación queda en el discurso del amo. Para un **cínico** es el aterrizaje justo, porque el amo es su base. Para un **canalla** es su deriva: no lo resuelve y abre un new age.
+- **"¿Qué querés que haga?"** pide una orden; la situación queda en el discurso del amo. Para un **cínico** es su base. Para un **canalla** es su deriva y abre un new age.
 - **"¿Qué pasó ahí?"** pide que el otro hable desde lo que le falta. Para un canalla apunta a su base, el histérico.
 
 Los dos tropiezos típicos, para nombrarlos cuando aparezcan:
 
-- **Meter saber propio.** Como afirmación ("como te conozco…", "todos saben que…"), como diagnóstico disfrazado de pregunta ("¿hace cuánto que no te permitís…?") o como justificación ("porque yo esperaba…"). El que explica queda en falta.
-- **Obedecer una de las dos mitades.** "Ok, te traigo soluciones", "gracias, no como más". Como límite personal puede ser válido, pero la otra mitad cobra igual: el virus sigue andando.
+- **Meter saber propio.** Como afirmación ("como te conozco…", "todos saben que…"), como diagnóstico disfrazado de pregunta ("¿hace cuánto que no te permitís…?") o como justificación ("porque yo esperaba…").
+- **Obedecer una de las dos mitades.** "Ok, te traigo soluciones", "gracias, no como más". Es ponerse a producir el objeto que el virus dicta.
 
-Si la ruta al analítico gira hacia atrás, avisar que ese giro es el más exigente y que hay que fundamentarlo en la situación; si no puede, usar la alternativa larga.
+**Este movimiento frena el virus; no es todavía la salida.** No cerrar la práctica acá.
 
-Una salida que solo diga "pasar al analítico" no vale: tiene que haber una frase o una acción concreta.
+#### Movimiento 3: la formulación iniciática
+
+El discurso iniciado es `a/S2 → $/S1`, y se formula **en primera persona, sobre uno mismo**: no es una frase para que el otro cambie. Uno se reconoce como objeto al inicio, interroga el saber que le funcionaba como verdad, se ubica como sujeto, y produce su propia palabra.
+
+Cuatro preguntas, una por turno, en este orden:
+
+| Casillero | Ficha | Pregunta | Forma de la respuesta |
+| --- | --- | --- | --- |
+| Agente, el Adonde | `a` | "¿De qué quedaste puesto como objeto en esta situación?" | "Acá estoy puesto como ___" |
+| Verdad, el Desde donde | `S2` | "¿Qué saber te venía funcionando como verdad para aceptar ese lugar?" y después "¿Es así, o es un mito que podés cambiar? ¿Por cuál?" | "Venía creyendo que ___. Lo cambio por ___" |
+| Otro, el Por donde | `$` | "¿Entre qué dos cosas quedás partido? ¿Qué querés vos?" | "Quedo partido entre ___ y ___. Lo que quiero es ___" |
+| Producción, el Resultado | `S1` | "¿Cuál es tu palabra, la que marca adónde vas?" | Una frase propia, en primera persona |
+
+Cómo saber si el `S1` es propio. No lo es si:
+
+- **Le pide al otro una orden o un permiso.** Eso lleva al amo, y en un canalla es la deriva.
+- **Se justifica.** El que explica queda en falta.
+- **Es la conducta que la demanda pedía.** Producir el objeto que el virus dicta no resuelve la demanda.
+- **Pone al otro como el Gran Otro que da o priva**, en vez de como un semejante.
+
+Si al otro hay que decirle algo, sale de ese `S1`: es enunciar el propio Adonde, no negociar el de él.
+
+Si el discurso base del virus no es el iniciado, mostrar los giros que faltan según la ruta. Si la ruta gira hacia atrás, avisar que ese giro es el más exigente y hay que fundamentarlo; si no puede, usar la alternativa larga.
+
+No completar ninguna de las cuatro respuestas por él. Si se traba, pistas; después de tres intentos, un ejemplo resuelto de **otra** situación, no de la suya.
 
 ### 9. Caso de transferencia
 
-Cuando llegó a una salida que funciona, o después de mostrarle un ejemplo resuelto, darle **otra situación con la misma estructura y distinto contenido**, ya en el segundo tiempo, y pedirle la frase. Es lo que muestra si la regla quedó.
+Cuando llegó a su formulación iniciática, o después de mostrarle un ejemplo resuelto, darle **otra situación con la misma estructura y distinto contenido**, ya en el segundo tiempo, y pedirle los dos movimientos: desocultar y formular. Es lo que muestra si la lógica quedó.
 
 ### 10. Registrar
 
@@ -178,7 +204,7 @@ Cuando llegó a una salida que funciona, o después de mostrarle un ejemplo resu
 node .claude/skills/tutor-discursos/scripts/marco.mjs registrar < practica.json   # { "escena": "resumen en una línea, sin nombres", "nivel": 1, "propia": ..., "referencia": ... }
 ```
 
-Se registra la **primera** lectura del usuario, la de antes de comparar. Guardar además `practicas/AAAA-MM-DD-tema.md` con la situación, su lectura, cuánta ayuda hubo, las diferencias, sus intentos de salida y la que quedó.
+Se registra la **primera** lectura del usuario, la de antes de comparar. Guardar además `practicas/AAAA-MM-DD-tema.md` con la situación, su lectura, cuánta ayuda hubo, las diferencias, adónde aterrizó el movimiento 2 y su formulación iniciática completa, casillero por casillero.
 
 Cerrar con lo que se lleva de la práctica en pocas líneas: qué hizo bien, cuál fue su tropiezo repetido, y la regla que lo corrige.
 

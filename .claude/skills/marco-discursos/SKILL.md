@@ -107,7 +107,22 @@ Las derivas van de a pares: canalla y new age derivan uno en el otro, y lo mismo
 
 **El discurso deriva no es una versión sana.** Llevar un canalla al amo, por ejemplo consiguiendo que el otro dé una orden clara, no lo resuelve: es su deriva y abre un new age. El script lo verifica con `aterrizaje <virus> <discurso>`.
 
-Más allá del discurso base, la resolución de fondo es el discurso analítico, el iniciado. Desde el base se llega girando; girar hacia atrás está permitido, pero exige tener mucho más clara la lógica.
+### Los tres movimientos de la salida
+
+Frenar el virus o darle respuesta no alcanza: la formulación tiene que llegar al discurso iniciático.
+
+1. **Localizar** en qué está estancada la situación.
+2. **Desocultar** el virus y su demanda, y llevar la situación al discurso base.
+3. **Girar** hasta el discurso iniciado y formular desde ahí. Girar hacia atrás está permitido, pero exige tener mucho más clara la lógica.
+
+La formulación iniciática (`a/S2 → $/S1`) se hace en primera persona, sobre uno mismo:
+
+- **Agente `a`:** me reconozco como objeto: de qué quedé puesto como objeto acá.
+- **Verdad `S2`:** el saber que me funcionaba como verdad es un mito que puedo interrogar y cambiar por otro.
+- **Otro `$`:** me ubico como sujeto, y pongo al otro como semejante, no como el Gran Otro que da o priva.
+- **Producción `S1`:** ordeno mis propias palabras: digo adónde voy.
+
+En vez de buscar el objeto afuera, se mira qué es lo que a uno lo tiene como objeto.
 
 ## Formato del análisis
 
