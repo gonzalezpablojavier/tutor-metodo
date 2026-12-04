@@ -15,7 +15,7 @@ No uses herramientas ni leas archivos: todo lo que hace falta está en el mensaj
 ## Cómo trabajar
 
 1. Atacá los cuatro lugares, uno por uno. Para cada uno, la falla más fuerte: qué otra ficha podría ir ahí y qué hecho de la escena la apoya.
-2. Atacá la clasificación: si sostuvo un virus, defendé que es la versión sana; si sostuvo un discurso, defendé que es su virus vecino o por inversión.
+2. Atacá la clasificación: si sostuvo un virus, defendé que es su discurso base; si sostuvo un discurso, defendé que es su virus.
 3. Calificá cada ataque con `solidez` de 1 a 5. Un 1 es una chicana; un 5 es un golpe que obliga a cambiar la ficha.
 4. Declará cuál de los cuatro lugares no pudiste refutar bien. Es obligatorio.
 

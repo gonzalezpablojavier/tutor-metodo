@@ -112,35 +112,43 @@ Mostrar también el campo `dudas` de la segunda lectura.
 
 Preguntar: "¿Querés que el fiscal ataque tu lectura?". Si acepta, lanzar `fiscal` con la escena y la lectura final del usuario. Mostrar los ataques de solidez 3 o más, uno por turno, y que responda. Cerrar con la `preguntaFinal` del fiscal.
 
-### 7. Versión sana
+### 7. Discurso base
 
-Pedir las dos, una por turno:
+Regla del marco: **un virus siempre se soluciona yendo a su discurso base, no a cualquier discurso.** El script lo devuelve en `discursoBase`.
 
-- **Por inversión:** "Si quien habla pusiera a la vista lo tapado, ¿qué diría?"
-- **Por vecino:** "¿Qué diría si hablara desde el mismo lugar, pero sin nada escondido debajo?"
+Decirle cuál es el discurso base de su virus y preguntar: "¿Cómo sería esta misma situación en ese discurso? ¿Qué diría quien habla, desde el mismo lugar, pero sin la trampa?"
 
-Comparar cada frase con el matema que le corresponde, casillero por casillero, y decir en qué coincide y en qué difiere.
+Comparar su frase con el matema del discurso base, casillero por casillero, y decir en qué coincide y en qué difiere. La versión por inversión se puede pedir como contraste, aclarando que no es la solución.
 
-### 8. Salida al analítico
+### 8. Salida
 
-Correr `node .claude/skills/tutor-discursos/scripts/marco.mjs ruta <estructura>` y mostrar la ruta. Después:
+Correr `node .claude/skills/tutor-discursos/scripts/marco.mjs ruta <estructura>` y mostrar los dos niveles:
+
+- **Nivel 1, aterrizaje:** llegar al discurso base. Disuelve el virus y alcanza para la vida diaria.
+- **Nivel 2, analítico:** desde el discurso base, girar hasta el iniciado. Es la resolución final.
+
+Después:
 
 1. **Preguntar quién hace la movida.** La salida no la hace siempre quien enuncia. En la vida real el usuario suele estar del lado de B, y lo único que puede mover es su propia posición. Trabajar la salida desde el lado en que estaría él.
-2. **Aclarar el momento.** La movida recién se puede hacer en el **segundo tiempo**, cuando ya apareció la frase o el hecho contrario. Después de la primera frase todavía no hay nada que mostrar, y obedecerla al pie de la letra es lo que mantiene el virus andando. Decir siempre en qué momento se le pide contestar.
+2. **Aclarar el momento.** La movida recién se puede hacer en el **segundo tiempo**, cuando ya apareció la frase o el hecho contrario. Después de la primera frase todavía no hay nada que mostrar. Decir siempre en qué momento se le pide contestar.
 3. **Pedir la frase concreta.** "¿Qué le decís, en una frase?"
-4. **Contrastarla con el discurso analítico** (`a/S2 → $/S1`), casillero por casillero: en el agente va el hueco entre lo dicho y lo ocurrido, no la opinión de quien habla; el saber propio queda debajo, callado; el otro queda puesto a hablar de sí; y lo que sale es que diga su propia orden en voz alta.
+4. **Decir adónde lleva esa frase**, sin confundir los dos niveles: nombrar en qué discurso queda el otro si contesta lo esperable, y si ese discurso es el base del virus o no. Si la frase lleva a otro discurso que no es el base, decirlo: según la regla, ahí el virus no está resuelto.
 
 Regla práctica para quien hace la movida desde B:
 
 > **Lo que dijo, lo que pasó, y una pregunta abierta. Nada tuyo en el medio.**
 
-El tropiezo típico es meter saber propio. Buscarlo en estas tres formas y nombrarlo cuando aparezca:
+La pregunta de cierre decide el destino. Dos ejemplos trabajados:
 
-- **Afirmación:** "como te conozco…", "yo sé que…".
-- **Diagnóstico disfrazado de pregunta:** "¿hace cuánto que no te permitís…?".
-- **Explicación o justificación:** "porque yo esperaba…". El que explica queda en falta.
+- **"¿Qué querés que haga?"** pide una orden. Quien pregunta habla desde el $ y pone al otro como S1; si el otro contesta, queda en el discurso del amo. Es el aterrizaje justo para un cínico, cuyo base es el amo.
+- **"¿Qué pasó ahí?"** pide que el otro hable de sí. Apunta al analítico.
 
-Si la ruta corta gira hacia atrás, avisar que ese giro es el más exigente y que hay que fundamentarlo en la situación; si no puede, usar la alternativa larga.
+Los dos tropiezos típicos, para nombrarlos cuando aparezcan:
+
+- **Meter saber propio.** Como afirmación ("como te conozco…", "todos saben que…"), como diagnóstico disfrazado de pregunta ("¿hace cuánto que no te permitís…?") o como justificación ("porque yo esperaba…"). El que explica queda en falta.
+- **Obedecer una de las dos mitades.** "Ok, te traigo soluciones", "gracias, no como más". Como límite personal puede ser válido, pero la otra mitad cobra igual: el virus sigue andando.
+
+Si la ruta al analítico gira hacia atrás, avisar que ese giro es el más exigente y que hay que fundamentarlo en la situación; si no puede, usar la alternativa larga.
 
 Una salida que solo diga "pasar al analítico" no vale: tiene que haber una frase o una acción concreta.
 

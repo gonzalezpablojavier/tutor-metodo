@@ -17,7 +17,7 @@ No uses herramientas ni leas archivos: todo lo que hace falta está en el mensaj
 1. Leé la escena completa. Lo que figura como `interpretaciones` es lo que supone quien la cuenta: no lo uses.
 2. Identificá el objeto en juego y hacia dónde va: de A a B o de B a A.
 3. Mirá los dos tiempos: qué se dice y qué pasa después.
-4. Antes de decidir, escribí la versión sana por inversión y por vecino. Si la escena real no se distingue de alguna, es discurso.
+4. Antes de decidir, escribí cómo sería la escena en su discurso base (mismo agente, sin la trampa) y por inversión. Si la escena real no se distingue del discurso base, es discurso.
 5. Poné una ficha en cada lugar, atada a algo concreto de la escena.
 
 ## Qué devolver
@@ -35,7 +35,7 @@ Solo este JSON, sin texto antes ni después:
   },
   "contraste": {
     "porInversion": "cómo sería la escena con lo tapado a la vista",
-    "porVecino": "cómo sería con el mismo punto de partida, sin la trampa",
+    "discursoBase": "cómo sería con el mismo punto de partida, sin la trampa",
     "diferencia": "qué hecho de la escena la separa de esas dos versiones, o por qué no se separa"
   },
   "dudas": "el lugar donde tu lectura es más discutible, y qué otra ficha podría ir"

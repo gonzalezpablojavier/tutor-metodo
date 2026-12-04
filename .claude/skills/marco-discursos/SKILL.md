@@ -34,7 +34,7 @@ Lectura de los casilleros como demanda (hipótesis de trabajo, a validar contra 
 
 ## El cuadro: los ocho matemas válidos
 
-| Discurso | Matema | Virus vecino (mismo agente) | Matema | Virus por inversión |
+| Discurso base | Matema | Su virus (mismo agente) | Matema | Virus por inversión |
 | --- | --- | --- | --- | --- |
 | amo | `S1/$ → S2/a` | cinico | `S1/S2 → a/$` | canalla |
 | universitario | `S2/S1 → a/$` | newAge | `S2/a → $/S1` | cinico |
@@ -58,14 +58,26 @@ Los virus se leen en dos tiempos: primero se dice, después pasa lo contrario. S
 
 Un virus y un discurso pueden compartir medio matema. Para distinguirlos se escribe la versión sana y se compara con lo que pasó:
 
-- **Por inversión** (agente ↔ verdad): la misma escena con lo tapado a la vista.
-- **Por vecino** (mismo agente): el mismo punto de partida, sin la trampa.
+- **Discurso base** (mismo agente): el mismo punto de partida, sin la trampa. Es la versión sana del virus.
+- **Por inversión** (agente ↔ verdad): la misma escena con lo tapado a la vista. Sirve para contrastar; no es la solución.
 
 Si la escena real no se distingue de la versión sana, es discurso y no virus.
 
 ## Salida
 
-Toda resolución apunta al discurso analítico, el iniciado. Un virus primero vuelve a un discurso (por vecino o por inversión) y desde ahí gira: amo → histerico → iniciado → universitario → amo. Girar hacia atrás está permitido, pero exige tener mucho más clara la lógica: hay que fundamentarlo en la escena. La ruta la calcula el script.
+**Regla: un virus siempre se soluciona yendo a su discurso base, no a cualquier discurso.** El discurso base es el que comparte el agente con el virus.
+
+| Virus | Discurso base | Qué cambia al llegar (lectura a validar) |
+| --- | --- | --- |
+| cinico | amo | Quien manda da una orden clara, sin contradecirla con lo que hace |
+| canalla | histerico | Quien habla dice su falta en serio, sin orden escondida debajo |
+| estafatonto | iniciado | El objeto se pone en juego para que el otro hable, sin promesa que no se cumple |
+| newAge | universitario | El saber se declara, con contenido que se puede enseñar y verificar |
+
+La salida tiene dos niveles:
+
+1. **Aterrizaje en el discurso base.** Disuelve el virus y alcanza para la vida diaria.
+2. **Discurso analítico**, el iniciado: la resolución final. Desde el discurso base se llega girando: amo → histerico → iniciado → universitario → amo. Girar hacia atrás está permitido, pero exige tener mucho más clara la lógica: hay que fundamentarlo en la escena. La ruta la calcula el script.
 
 La movida de salida no la hace siempre quien enuncia: muchas veces la hace B, cambiando su propia posición. Y recién se puede hacer en el segundo tiempo, cuando ya apareció lo contrario de lo dicho. Desde B, agenciar el `a` es poner lado a lado lo que se dijo y lo que pasó, y preguntar, sin agregar saber propio: ni afirmación, ni diagnóstico, ni justificación.
 
