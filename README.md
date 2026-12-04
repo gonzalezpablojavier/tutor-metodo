@@ -8,7 +8,13 @@ verificable y una segunda lectura independiente da con qué comparar.
 Nació como "Tribunal de Ideas" (fiscal, jurados y juez). Del tribunal quedan
 el fiscal, como abogado del diablo, y el código del marco.
 
-## Uso
+## Tres formas de usarlo
+
+- **Con Claude:** instalar la skill `dist/tutor-discursos.skill` (se arma con `npm run build:skill`) y decir "practiquemos".
+- **Tablero de Discursos:** una página con el tablero de fichas, las derivas y la bitácora de prácticas. Su fuente está en `artifact/`; la lógica la toma de `src/` con `npm run build:web`.
+- **Desde un CLI de agentes:** abrirlo en esta carpeta; usa `.claude/`.
+
+## Uso desde el CLI
 
 Abrir el CLI en esta carpeta y decir "practiquemos" o contar una situación.
 Requiere Node 20 o superior. No hace falta instalar nada para practicar.

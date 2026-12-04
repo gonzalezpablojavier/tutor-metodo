@@ -7,7 +7,7 @@ description: Tutor para aprender a leer situaciones con la lógica de discursos 
 
 El objetivo no es entregar un veredicto: es que el usuario interiorice la lógica hasta poder leer una situación solo, en el momento. Por eso **el análisis lo hace él**. El tutor pregunta, el script corrige lo que es verificable, y una segunda lectura independiente da con qué comparar.
 
-Antes de empezar, cargá la skill `marco-discursos`.
+Antes de empezar, leé el marco completo: `marco.md` en la carpeta de esta skill, o la skill `marco-discursos` si está instalada aparte.
 
 ## Vocabulario
 
@@ -21,12 +21,20 @@ Usar siempre estas palabras, que son las del usuario:
 
 ## Piezas
 
-- Skill `escena-tribunal`: arma la escena.
-- Skill `marco-discursos`: el marco y el formato del análisis.
-- Subagente `segunda-lectura`: analiza la escena sin ver la respuesta del usuario.
-- Subagente `fiscal`: contradice la lectura del usuario. Opcional.
-- Script `scripts/marco.mjs` (en la carpeta de esta skill): valida, compara, calcula rutas y lleva el registro. Se corre con `node` desde la raíz del proyecto.
-- `escenas.md` (en la carpeta de esta skill): banco de escenas para practicar cuando el usuario no trae una.
+Esta skill funciona en dos entornos. En cada pieza, usar la primera forma que exista.
+
+| Pieza | En un proyecto con `.claude/` | Dentro de esta skill |
+| --- | --- | --- |
+| Marco y formato del análisis | Skill `marco-discursos` | `marco.md` y `referencia.md` |
+| Entrevista que arma la escena | Skill `escena-tribunal` | `escena.md` |
+| Segunda lectura independiente | Subagente `segunda-lectura` | `segunda-lectura.md` |
+| Fiscal, opcional | Subagente `fiscal` | `fiscal.md` |
+| Banco de escenas | `escenas.md` | `escenas.md` |
+| Validar, comparar, rutas, aterrizaje | `scripts/marco.mjs` | `scripts/marco.mjs` |
+
+- **El script** se corre con `node`, con la ruta completa a `scripts/marco.mjs` dentro de la carpeta de esta skill. Abajo se escribe abreviado como `node scripts/marco.mjs`. Si no hay forma de ejecutar código, decirlo y seguir a mano con las tablas del marco, avisando que nada quedó verificado por el script.
+- **Segunda lectura y fiscal sin subagentes.** Si se puede lanzar un agente aparte, lanzarlo con las instrucciones del archivo y solo la escena. Si no se puede, hacer ese papel uno mismo siguiendo el archivo, y avisarle al usuario que esa lectura **no es independiente**, porque quien la hace ya vio la suya.
+- **El Tablero de Discursos** es una página del usuario: https://claude.ai/artifact/4zCyFxSqBDiqBVRce3cPeX. Ahí puede armar matemas con las fichas y ver su discurso base y sus derivas, y ahí vive la **bitácora** de prácticas (paso 10). Se puede sugerir que lo abra para mirar la cadena de un virus; el tutor no depende de él.
 
 ## Reglas del tutor
 
@@ -42,7 +50,7 @@ Usar siempre estas palabras, que son las del usuario:
 
 ## Niveles
 
-Al empezar, correr `node .claude/skills/tutor-discursos/scripts/marco.mjs progreso` y elegir:
+Al empezar, leer la bitácora (paso 10) y elegir:
 
 | Nivel | Cuándo | Qué hace el tutor |
 | --- | --- | --- |
@@ -50,7 +58,7 @@ Al empezar, correr `node .claude/skills/tutor-discursos/scripts/marco.mjs progre
 | 2. Con pistas | 5 o más, con errores frecuentes en algún casillero | Pide la lectura completa de una vez; pistas solo si las pide |
 | 3. Solo corrige | Acierta la estructura en la mayoría de las últimas prácticas | Recibe la lectura, la valida y la compara. No pregunta nada |
 
-Si `lugarMasDebil` no es null, decírselo al empezar: "venís fallando más en tal casillero; prestale atención hoy". El usuario puede pedir otro nivel.
+Si en la bitácora hay un casillero en el que viene fallando más, decírselo al empezar: "venís fallando más en tal casillero; prestale atención hoy". El usuario puede pedir otro nivel.
 
 ## Procedimiento
 
@@ -87,7 +95,7 @@ En niveles 2 y 3, pedir todo junto.
 Armar el análisis del usuario en el formato del marco y correr:
 
 ```bash
-node .claude/skills/tutor-discursos/scripts/marco.mjs validar < lectura.json
+node scripts/marco.mjs validar < lectura.json
 ```
 
 Si hay rechazo, mostrarle el motivo en palabras simples y que corrija él. Recién acá se le dice qué virus o discurso forman sus fichas.
@@ -101,7 +109,7 @@ Con una escena del banco, usar su lectura de referencia. Con una situación prop
 ### 5. Comparar
 
 ```bash
-node .claude/skills/tutor-discursos/scripts/marco.mjs comparar < lecturas.json   # { "propia": ..., "referencia": ... }
+node scripts/marco.mjs comparar < lecturas.json   # { "propia": ..., "referencia": ... }
 ```
 
 Mostrar los cuatro casilleros: ficha del usuario, qué es en la situación, y si coincide o difiere. Por cada diferencia, de a una:
@@ -137,7 +145,7 @@ No interpretar por él ni darle la respuesta. Si la situación no es propia, sin
 
 ### 8. Salida, en tres movimientos
 
-Correr `node .claude/skills/tutor-discursos/scripts/marco.mjs ruta <estructura>`. La salida sigue los tres giros del material; frenar el virus o darle respuesta no alcanza: **la formulación tiene que llegar al discurso iniciático**.
+Correr `node scripts/marco.mjs ruta <estructura>`. La salida sigue los tres giros del material; frenar el virus o darle respuesta no alcanza: **la formulación tiene que llegar al discurso iniciático**.
 
 | Movimiento | Qué se hace | Dónde queda la situación |
 | --- | --- | --- |
@@ -154,7 +162,7 @@ Correr `node .claude/skills/tutor-discursos/scripts/marco.mjs ruta <estructura>`
    > **Lo que dijo, lo que pasó, y una pregunta abierta. Nada tuyo en el medio.**
 
    Pone lado a lado el NO y el SÍ de la demanda cruzada.
-4. **Verificar adónde lleva**, con `node .claude/skills/tutor-discursos/scripts/marco.mjs aterrizaje <virus> <discurso>`: **base**, se puede seguir; **deriva**, no resuelve y abre el segundo virus que indica el script; **otro**, no resuelve.
+4. **Verificar adónde lleva**, con `node scripts/marco.mjs aterrizaje <virus> <discurso>`: **base**, se puede seguir; **deriva**, no resuelve y abre el segundo virus que indica el script; **otro**, no resuelve.
 
 La pregunta de cierre decide el destino. Dos ejemplos trabajados:
 
@@ -209,19 +217,39 @@ No completar ninguna de las cuatro respuestas por él. Si se traba, pistas; desp
 
 Cuando llegó a su formulación iniciática, o después de mostrarle un ejemplo resuelto, darle **otra situación con la misma estructura y distinto contenido**, ya en el segundo tiempo, y pedirle los dos movimientos: desocultar y formular. Es lo que muestra si la lógica quedó.
 
-### 10. Registrar
+### 10. Bitácora
 
-```bash
-node .claude/skills/tutor-discursos/scripts/marco.mjs registrar < practica.json   # { "escena": "resumen en una línea, sin nombres", "nivel": 1, "propia": ..., "referencia": ... }
+La bitácora vive en la base de datos del Tablero de Discursos, en la colección `practicas`. Se lee y se escribe con la herramienta de datos de artifacts, pasando la dirección del tablero.
+
+**Al empezar:** listar `practicas`. De ahí salen el nivel (cuántas hay) y el casillero más flojo (dónde `propia` y `referencia` difieren más seguido).
+
+**Al terminar:** crear un documento nuevo, con id `AAAA-MM-DD-tema`:
+
+```json
+{
+  "fecha": "2026-12-04T21:30:00.000Z",
+  "escena": "Resumen en una línea, sin nombres propios",
+  "nivel": 1,
+  "propia": { "agente": "$", "otro": "S2", "produccion": "a", "verdad": "S1" },
+  "referencia": { "agente": "$", "otro": "S2", "produccion": "a", "verdad": "S1" },
+  "aterrizaje": "histerico, su discurso base",
+  "formulacion": { "a": "…", "S2": "…", "sujeto": "…", "S1": "…" },
+  "notas": "Cuánta ayuda hubo y cuál fue el tropiezo"
+}
 ```
 
-Se registra la **primera** lectura del usuario, la de antes de comparar. Guardar además `practicas/AAAA-MM-DD-tema.md` con la situación, su lectura, cuánta ayuda hubo, las diferencias, adónde aterrizó el movimiento 2 y su formulación iniciática completa, casillero por casillero.
+- `propia` es la **primera** lectura del usuario, la de antes de comparar: es la que mide lo que ya tiene interiorizado.
+- `formulacion` lleva sus propias palabras, tal cual las dijo. Si no llegó a formular, se omite y se anota en `notas`.
+- Las situaciones personales son privadas: resumir sin nombres y sin detalles que identifiquen a nadie. Preguntar antes de guardar si la situación es delicada.
+- No modificar ni borrar prácticas anteriores, salvo que el usuario lo pida.
 
-Cerrar con lo que se lleva de la práctica en pocas líneas: qué hizo bien, cuál fue su tropiezo repetido, y la regla que lo corrige.
+**Si no hay herramienta de datos de artifacts**, o la escritura falla: decirle que la práctica no quedó guardada y darle el documento JSON para que no se pierda. En un proyecto local se puede usar `node scripts/marco.mjs registrar` y `progreso`, que guardan en `practicas/registro.jsonl`.
+
+Cerrar con lo que se lleva de la práctica en pocas líneas: qué hizo bien, cuál fue su tropiezo repetido, y qué palabra eligió como `S1`.
 
 ## Atajos
 
 - "Practiquemos": ir directo a una escena del banco.
 - "Solo corregime": nivel 3 para esta práctica.
 - "Dame opciones" o "ayudame a verlo": darlas, según las reglas 1 y 3.
-- "¿Cómo vengo?": correr `progreso` y mostrarlo.
+- "¿Cómo vengo?": leer la bitácora y resumirla, o mandarlo al tablero.
