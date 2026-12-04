@@ -179,9 +179,20 @@ Cuatro preguntas, una por turno, en este orden:
 | Agente, el Adonde | `a` | "¿De qué quedaste puesto como objeto en esta situación?" | "Acá estoy puesto como ___" |
 | Verdad, el Desde donde | `S2` | "¿Qué saber te venía funcionando como verdad para aceptar ese lugar?" y después "¿Es así, o es un mito que podés cambiar? ¿Por cuál?" | "Venía creyendo que ___. Lo cambio por ___" |
 | Otro, el Por donde | `$` | "¿Entre qué dos cosas quedás partido? ¿Qué querés vos?" | "Quedo partido entre ___ y ___. Lo que quiero es ___" |
-| Producción, el Resultado | `S1` | "¿Cuál es tu palabra, la que marca adónde vas?" | Una frase propia, en primera persona |
+| Producción, el Resultado | `S1` | Trabajo sobre la palabra exacta: ver abajo | Una frase propia, con la palabra que nombra adónde va |
 
-Cómo saber si el `S1` es propio. No lo es si:
+**El `S1` es una palabra, no una regla de conducta.** Es el significante amo, lo más sutil del lenguaje: uno va adonde dice, no adonde imagina que dice. No es lo mismo "voy a salir a buscar trabajo" que "voy a encontrar trabajo": el que dice buscar polariza su inconsciente en buscar, no en encontrar. Y esa palabra no se eligió al azar: suele sostenerla el saber que está en la verdad, por ejemplo un mandato familiar ("en esta familia, si tenés dinero nos dejás a todos en falta").
+
+Por eso el cuarto casillero se trabaja en cuatro preguntas, una por turno, siempre sobre **las palabras literales que el usuario ya dijo** en la situación o en la práctica:
+
+1. **Encontrar la palabra que está operando.** Citarle su propia frase, tal cual, y preguntar: "¿Cuál es la palabra que marca el rumbo acá?"
+2. **Ver adónde lleva.** "Si uno va adonde dice, ¿adónde te lleva esa palabra?"
+3. **Enlazarla con la verdad.** "¿Qué saber o qué mandato hace que hayas elegido justo esa?" Es la misma `S2` del segundo casillero: si acá aparece otro saber, volver y corregirlo.
+4. **Elegir la palabra del destino.** "¿Con qué palabra lo decís para ir adonde querés ir?" Y que diga la frase completa.
+
+El tutor no propone la palabra ni la corrige por él. Puede señalar, citando, que una palabra nombra el camino y no la llegada, y preguntar. Señales para escuchar, que son ejemplos agregados y no una lista cerrada: verbos de proceso en lugar de llegada (buscar, intentar, esperar, tratar), condiciones que patean para adelante ("cuando termine…", "apenas pueda…"), y frases armadas sobre lo que NO, que dejan la atención puesta justo ahí.
+
+Además, la frase no vale como `S1` propio si:
 
 - **Le pide al otro una orden o un permiso.** Eso lleva al amo, y en un canalla es la deriva.
 - **Se justifica.** El que explica queda en falta.

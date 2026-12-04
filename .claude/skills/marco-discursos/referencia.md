@@ -39,12 +39,20 @@ No encontré fuente pública para esto; se toma tal como lo da el material:
 - Las demandas cruzadas.
 - La tabla de origen, tipo y paradigma (regresión, agresión, frustración, triangular; verdugo, salvador, víctima, mutante; religión, política, economía, ciencia).
 
+## 3 bis. Dicho por el usuario, fuera del material
+
+- El S1 es una palabra, no una regla de acción. Ejemplo: buscar trabajo contra encontrar trabajo; el que busca polariza su inconsciente en buscar. La palabra elegida puede venir de un mandato familiar.
+- Un virus se resuelve yendo a su discurso base, no a cualquiera.
+- Girar hacia atrás se permite, pero exige tener mucho más clara la lógica.
+- Los virus son procesos inconscientes del discurso: no se leen por intención.
+- La formulación tiene que llegar al discurso iniciático; frenar la demanda o darle respuesta no alcanza.
+
 ## 4. Agregado en estas sesiones: lectura, no doctrina
 
 - El cuadro de dirección (`A_a_B`, `B_a_A`) y polaridad (`NO_SI`, `SI_NO`) como forma de escribir las demandas cruzadas.
 - La fórmula para quien responde desde el lugar del otro: lo que dijo, lo que pasó, pregunta abierta, nada propio en el medio. Sirve para dejar de producir el objeto que el virus dicta; según el material, eso no es todavía resolver.
 - Los dos tropiezos: meter saber propio y obedecer una de las dos mitades.
-- Las cuatro preguntas de la formulación iniciática y los criterios para saber si el S1 es propio. Se apoyan en el párrafo del material sobre el discurso del iniciado, pero la forma de pregunta es agregada.
+- Las cuatro preguntas de la formulación iniciática, las cuatro preguntas sobre la palabra del S1, y las señales para escucharla (verbos de proceso, condiciones a futuro, frases sobre lo que NO). Se apoyan en el párrafo del material sobre el discurso del iniciado, pero la forma de pregunta es agregada.
 - Las lecturas de referencia del banco de escenas.
 - La observación de que las derivas van de a pares (canalla con new age, cínico con estafatonto). Sale de las tablas del material, pero el material no lo dice.
 - Las rutas al analítico calculadas por giros.
