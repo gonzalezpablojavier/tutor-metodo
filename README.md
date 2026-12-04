@@ -46,4 +46,5 @@ npm run build:cli
 - `src/tribunal/conteo.ts` (conteo de votos y revisión del juez) quedó sin uso
   al pasar de tribunal a tutor. Está testeado; borrarlo si el tribunal no vuelve.
 - La lectura de los lugares como demanda es una hipótesis sin validar contra el material.
-- Las lecturas de referencia de las escenas 3 y 4 del banco no fueron revisadas.
+- La lectura de referencia de la escena 4 del banco (el plato) no fue revisada.
+- En el JSON, el objeto con los cuatro casilleros se sigue llamando `lugares`.
