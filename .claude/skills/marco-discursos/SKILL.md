@@ -9,26 +9,28 @@ Quien analiza una escena con esta lógica, sea el tutor, la segunda lectura o el
 
 ## Regla de lectura
 
-**Se lee la estructura, no la intención.** Los virus son procesos inconscientes del discurso entre las personas; nadie los ejecuta de manera deliberada. No se funda un análisis en lo que alguien sabía, quería o planeaba, ni se atribuye mala fe. Solo cuenta lo observable: qué se dice, qué pasa después y qué ficha queda en cada lugar. Lo que se analiza es el discurso, no la persona.
+**Se lee la estructura, no la intención.** Los virus son procesos inconscientes del discurso entre las personas; nadie los ejecuta de manera deliberada. No se funda un análisis en lo que alguien sabía, quería o planeaba, ni se atribuye mala fe. Solo cuenta lo observable: qué se dice, qué pasa después y qué ficha queda en cada casillero. Lo que se analiza es el discurso, no la persona.
 
 Frases como "lo hace a propósito", "sabe que", "quiere que", "es una excusa" o "manipula" hacen que el script rechace el análisis.
 
-## Lugares y fichas
+## Casilleros y fichas
 
 ```
 AGENTE      OTRO
 ------  →  --------
-VERDAD     PRODUCTO
+VERDAD     PRODUCCIÓN
 ```
 
-Notación: `agente/verdad → otro/producto`. Las fichas son `S1`, `S2`, `a` y `$`, una sola vez cada una.
+Los cuatro casilleros son fijos: agente, otro, producción y verdad. Notación: `agente/verdad → otro/producción`. Las fichas son `S1`, `S2`, `a` y `$`, una sola vez cada una. La situación es la escena donde surge la interacción.
 
-Lectura de los lugares como demanda (hipótesis de trabajo, a validar contra el material):
+En el JSON la clave de la producción es `produccion`, y el objeto que agrupa los cuatro casilleros se llama `lugares`.
+
+Lectura de los casilleros como demanda (hipótesis de trabajo, a validar contra el material):
 
 - **Agente:** lo que se dice, la demanda explícita.
 - **Verdad:** lo que la contradice, el hecho de signo opuesto, tapado.
-- **Otro:** el lugar donde queda puesto B.
-- **Producto:** lo que B se lleva, o lo que A extrae.
+- **Otro:** el casillero donde queda puesto B.
+- **Producción:** lo que B se lleva, o lo que A extrae.
 
 ## El cuadro: los ocho matemas válidos
 
@@ -65,6 +67,8 @@ Si la escena real no se distingue de la versión sana, es discurso y no virus.
 
 Toda resolución apunta al discurso analítico, el iniciado. Un virus primero vuelve a un discurso (por vecino o por inversión) y desde ahí gira: amo → histerico → iniciado → universitario → amo. Girar hacia atrás está permitido, pero exige tener mucho más clara la lógica: hay que fundamentarlo en la escena. La ruta la calcula el script.
 
+La movida de salida no la hace siempre quien enuncia: muchas veces la hace B, cambiando su propia posición. Y recién se puede hacer en el segundo tiempo, cuando ya apareció lo contrario de lo dicho. Desde B, agenciar el `a` es poner lado a lado lo que se dijo y lo que pasó, y preguntar, sin agregar saber propio: ni afirmación, ni diagnóstico, ni justificación.
+
 ## Formato del análisis
 
 JSON, sin texto alrededor:
@@ -76,7 +80,7 @@ JSON, sin texto alrededor:
     "agente":   { "ficha": "a",  "enEscena": "qué es en esta escena", "porQue": "por qué esa ficha va ahí" },
     "verdad":   { "ficha": "$",  "enEscena": "...", "porQue": "..." },
     "otro":     { "ficha": "S1", "enEscena": "...", "porQue": "..." },
-    "producto": { "ficha": "S2", "enEscena": "...", "porQue": "..." }
+    "produccion": { "ficha": "S2", "enEscena": "...", "porQue": "..." }
   }
 }
 ```
