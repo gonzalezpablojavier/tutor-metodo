@@ -75,6 +75,12 @@ function girarAtras(m) {
 function enfermar(m) {
   return { agente: m.agente, verdad: m.otro, otro: m.produccion, produccion: m.verdad };
 }
+function derivar(m) {
+  return { ...m, agente: m.verdad, verdad: m.agente };
+}
+function derivarDeNuevo(m) {
+  return { agente: m.otro, verdad: m.produccion, otro: m.verdad, produccion: m.agente };
+}
 function comoVirus(m, origen) {
   const e = identificar(m);
   if (e === void 0 || !esVirus(e)) {
@@ -89,13 +95,19 @@ function comoDiscurso(m, origen) {
   }
   return e;
 }
-function virusVecino(d) {
-  return comoVirus(enfermar(MATEMAS[d]), `el vecino de ${d}`);
+function virusDe(d) {
+  return comoVirus(enfermar(MATEMAS[d]), `el virus de ${d}`);
 }
 function discursoBase(v) {
-  const d = DISCURSOS.find((candidato) => virusVecino(candidato) === v);
+  const d = DISCURSOS.find((candidato) => virusDe(candidato) === v);
   if (!d) throw new Error(`El cuadro es inconsistente: ${v} no tiene discurso base`);
   return d;
+}
+function discursoDeriva(v) {
+  return comoDiscurso(derivar(MATEMAS[v]), `la deriva de ${v}`);
+}
+function virusDeriva(v) {
+  return comoVirus(derivarDeNuevo(MATEMAS[discursoDeriva(v)]), `la segunda deriva de ${v}`);
 }
 function discursoSiguiente(d) {
   return comoDiscurso(girar(MATEMAS[d]), `el giro de ${d}`);
@@ -175,6 +187,24 @@ function rutasAlAnalitico(origen) {
     return { discursoBase: base, corta: libre, alternativaAdelante: adelante };
   }
   return { discursoBase: base, corta: adelante };
+}
+
+// src/marco/derivas.ts
+function cadenaDe(virus) {
+  return {
+    discursoBase: discursoBase(virus),
+    virus,
+    discursoDeriva: discursoDeriva(virus),
+    virusDeriva: virusDeriva(virus)
+  };
+}
+function aterrizaje(virus, discurso) {
+  const cadena = cadenaDe(virus);
+  if (discurso === cadena.discursoBase) return { tipo: "base", resuelto: true, abre: null };
+  if (discurso === cadena.discursoDeriva) {
+    return { tipo: "deriva", resuelto: false, abre: cadena.virusDeriva };
+  }
+  return { tipo: "otro", resuelto: false, abre: null };
 }
 
 // src/tribunal/analisis.ts
@@ -316,7 +346,8 @@ function resumirProgreso(comparaciones) {
 var USO = `Uso:
   marco.mjs validar   < analisis.json   Valida un voto o un fallo y deriva su estructura y su ruta
   marco.mjs resolver  < juicio.json     Cuenta votos, compara con el fallo y resuelve
-  marco.mjs ruta <estructura>           Ruta al discurso anal\xEDtico
+  marco.mjs ruta <estructura>           Discurso base, cadena de derivas y ruta al anal\xEDtico
+  marco.mjs aterrizaje <virus> <discurso>   Dice si llevar ese virus a ese discurso lo resuelve o lo deriva
   marco.mjs comparar  < lecturas.json   Compara la lectura propia con la segunda lectura, lugar por lugar
   marco.mjs registrar [archivo] < practica.json   Guarda una pr\xE1ctica en el registro
   marco.mjs progreso  [archivo]         Aciertos por lugar a lo largo de las pr\xE1cticas`;
@@ -353,7 +384,18 @@ function ejecutar(comando, argumento) {
       if (!ESTRUCTURAS.includes(argumento)) {
         throw new Error(`Estructura desconocida. Opciones: ${ESTRUCTURAS.join(", ")}`);
       }
-      return rutasAlAnalitico(argumento);
+      const estructura = argumento;
+      return {
+        ...rutasAlAnalitico(estructura),
+        cadena: esVirus(estructura) ? cadenaDe(estructura) : null
+      };
+    }
+    case "aterrizaje": {
+      const discurso = process.argv[4];
+      if (!VIRUS.includes(argumento) || !DISCURSOS.includes(discurso)) {
+        throw new Error(`Uso: aterrizaje <${VIRUS.join("|")}> <${DISCURSOS.join("|")}>`);
+      }
+      return aterrizaje(argumento, discurso);
     }
     case "resolver": {
       const { votos, fallo, revisiones, lecturaPropia } = leerEntrada();

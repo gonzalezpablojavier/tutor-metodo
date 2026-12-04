@@ -1,6 +1,19 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { ESTRUCTURAS, MATEMAS, rutasAlAnalitico, type Estructura, type Lugar } from './marco/index.js';
+import {
+  DISCURSOS,
+  ESTRUCTURAS,
+  MATEMAS,
+  VIRUS,
+  aterrizaje,
+  cadenaDe,
+  esVirus,
+  rutasAlAnalitico,
+  type Discurso,
+  type Estructura,
+  type Lugar,
+  type Virus,
+} from './marco/index.js';
 import {
   compararLectura,
   contarVotos,
@@ -24,7 +37,8 @@ interface EntradaResolver {
 const USO = `Uso:
   marco.mjs validar   < analisis.json   Valida un voto o un fallo y deriva su estructura y su ruta
   marco.mjs resolver  < juicio.json     Cuenta votos, compara con el fallo y resuelve
-  marco.mjs ruta <estructura>           Ruta al discurso analítico
+  marco.mjs ruta <estructura>           Discurso base, cadena de derivas y ruta al analítico
+  marco.mjs aterrizaje <virus> <discurso>   Dice si llevar ese virus a ese discurso lo resuelve o lo deriva
   marco.mjs comparar  < lecturas.json   Compara la lectura propia con la segunda lectura, lugar por lugar
   marco.mjs registrar [archivo] < practica.json   Guarda una práctica en el registro
   marco.mjs progreso  [archivo]         Aciertos por lugar a lo largo de las prácticas`;
@@ -83,7 +97,19 @@ function ejecutar(comando: string | undefined, argumento: string | undefined): u
       if (!ESTRUCTURAS.includes(argumento as Estructura)) {
         throw new Error(`Estructura desconocida. Opciones: ${ESTRUCTURAS.join(', ')}`);
       }
-      return rutasAlAnalitico(argumento as Estructura);
+      const estructura = argumento as Estructura;
+      return {
+        ...rutasAlAnalitico(estructura),
+        cadena: esVirus(estructura) ? cadenaDe(estructura) : null,
+      };
+    }
+
+    case 'aterrizaje': {
+      const discurso = process.argv[4];
+      if (!VIRUS.includes(argumento as Virus) || !DISCURSOS.includes(discurso as Discurso)) {
+        throw new Error(`Uso: aterrizaje <${VIRUS.join('|')}> <${DISCURSOS.join('|')}>`);
+      }
+      return aterrizaje(argumento as Virus, discurso as Discurso);
     }
 
     case 'resolver': {

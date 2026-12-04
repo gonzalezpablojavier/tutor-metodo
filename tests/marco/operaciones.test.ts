@@ -4,45 +4,41 @@ import {
   ESTRUCTURAS,
   MATEMAS,
   VIRUS,
+  conservaElOrden,
+  derivar,
   discursoAnterior,
-  discursoPorInversion,
-  discursoSiguiente,
   discursoBase,
+  discursoSiguiente,
   escribirMatema,
   girar,
   girarAtras,
   identificar,
-  invertir,
-  virusPorInversion,
-  virusVecino,
+  virusDe,
 } from '../../src/marco/index.js';
 
-describe('vecino (mismo agente)', () => {
+describe('discurso base y su virus (mismo agente)', () => {
   it.each([
     ['amo', 'cinico'],
     ['universitario', 'newAge'],
     ['histerico', 'canalla'],
     ['iniciado', 'estafatonto'],
   ] as const)('%s ↔ %s', (discurso, virus) => {
-    expect(virusVecino(discurso)).toBe(virus);
+    expect(virusDe(discurso)).toBe(virus);
     expect(discursoBase(virus)).toBe(discurso);
     expect(MATEMAS[discurso].agente).toBe(MATEMAS[virus].agente);
   });
+
+  it.each(DISCURSOS)('al pasar a virus, lo que estaba en el otro de %s cae a la verdad', (d) => {
+    expect(MATEMAS[virusDe(d)].verdad).toBe(MATEMAS[d].otro);
+  });
 });
 
-describe('inversión (agente ↔ verdad)', () => {
-  it.each([
-    ['amo', 'canalla'],
-    ['universitario', 'cinico'],
-    ['iniciado', 'newAge'],
-    ['histerico', 'estafatonto'],
-  ] as const)('%s ↔ %s', (discurso, virus) => {
-    expect(virusPorInversion(discurso)).toBe(virus);
-    expect(discursoPorInversion(virus)).toBe(discurso);
+describe('el orden de las fichas', () => {
+  it.each(DISCURSOS)('el discurso %s conserva el orden', (d) => {
+    expect(conservaElOrden(MATEMAS[d])).toBe(true);
   });
-
-  it.each(ESTRUCTURAS)('invertir dos veces deja %s igual', (e) => {
-    expect(invertir(invertir(MATEMAS[e]))).toEqual(MATEMAS[e]);
+  it.each(VIRUS)('el virus %s lo altera', (v) => {
+    expect(conservaElOrden(MATEMAS[v])).toBe(false);
   });
 });
 
@@ -67,5 +63,11 @@ describe('giro', () => {
 
   it('un cuarto de vuelta del canalla da S1/a → $/S2', () => {
     expect(escribirMatema(girar(MATEMAS.canalla))).toBe('S1/a → $/S2');
+  });
+});
+
+describe('derivar', () => {
+  it.each(ESTRUCTURAS)('derivar dos veces deja %s igual', (e) => {
+    expect(derivar(derivar(MATEMAS[e]))).toEqual(MATEMAS[e]);
   });
 });

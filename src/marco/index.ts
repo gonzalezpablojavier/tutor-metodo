@@ -1,16 +1,19 @@
 export * from './fichas.js';
 export * from './cuadro.js';
 export {
-  invertir,
   girar,
   girarAtras,
   enfermar,
-  virusVecino,
-  virusPorInversion,
+  derivar,
+  derivarDeNuevo,
+  conservaElOrden,
+  virusDe,
   discursoBase,
-  discursoPorInversion,
+  discursoDeriva,
+  virusDeriva,
   discursoSiguiente,
   discursoAnterior,
 } from './operaciones.js';
 export * from './validacion.js';
 export * from './rutas.js';
+export * from './derivas.js';
