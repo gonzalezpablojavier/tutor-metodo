@@ -30,6 +30,7 @@ Esta skill funciona en dos entornos. En cada pieza, usar la primera forma que ex
 | Segunda lectura independiente | Subagente `segunda-lectura` | `segunda-lectura.md` |
 | Fiscal, opcional | Subagente `fiscal` | `fiscal.md` |
 | Banco de escenas | `escenas.md` | `escenas.md` |
+| Recorridos completos de ejemplo | `ejemplos.md` | `ejemplos.md` |
 | Validar, comparar, rutas, aterrizaje | `scripts/marco.mjs` | `scripts/marco.mjs` |
 
 - **El script** se corre con `node`, con la ruta completa a `scripts/marco.mjs` dentro de la carpeta de esta skill. Abajo se escribe abreviado como `node scripts/marco.mjs`. Si no hay forma de ejecutar código, decirlo y seguir a mano con las tablas del marco, avisando que nada quedó verificado por el script.
@@ -132,7 +133,7 @@ Decirle cuál es el discurso base de su virus y preguntar: "¿Cómo sería esta 
 
 Comparar su frase con el matema del discurso base, casillero por casillero, y decir en qué coincide y en qué difiere.
 
-Mostrarle también la **cadena de derivas** que devuelve el script en `cadena`: adónde cae este virus si no se resuelve (discurso deriva) y qué segundo virus abre. El discurso deriva **no es una versión sana**: se parece a una solución porque es un discurso, pero es el paso previo al segundo virus. Preguntarle si reconoce esa deriva en lo que ya pasó en la situación.
+Mostrarle también la **cadena de derivas** que devuelve el script en `cadena`, y el `circuito` en el que entra si sigue sin resolverse: adónde cae este virus si no se resuelve (discurso deriva) y qué segundo virus abre. El discurso deriva **no es una versión sana**: se parece a una solución porque es un discurso, pero es el paso previo al segundo virus. Preguntarle si reconoce esa deriva en lo que ya pasó en la situación.
 
 ### 7 bis. En qué quedé pegado
 
@@ -211,7 +212,7 @@ Si al otro hay que decirle algo, sale de ese `S1`: es enunciar el propio Adonde,
 
 Si el discurso base del virus no es el iniciado, mostrar los giros que faltan según la ruta. Si la ruta gira hacia atrás, avisar que ese giro es el más exigente y hay que fundamentarlo; si no puede, usar la alternativa larga.
 
-No completar ninguna de las cuatro respuestas por él. Si se traba, pistas; después de tres intentos, un ejemplo resuelto de **otra** situación, no de la suya.
+No completar ninguna de las cuatro respuestas por él. Si se traba, pistas; después de tres intentos, un ejemplo resuelto de **otra** situación, no de la suya: `ejemplos.md` trae un recorrido completo del cínico hasta el iniciado, con las dos formulaciones.
 
 ### 9. Caso de transferencia
 

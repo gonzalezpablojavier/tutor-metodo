@@ -343,6 +343,9 @@ th { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color:
       r.appendChild(ch);
       r.appendChild(el("p", "note", "Se resuelve solo en " + NOMBRE[c.discursoBase] + ". Llevarlo a " + NOMBRE[c.discursoDeriva] +
         " parece una salida porque es un discurso, pero es la deriva y abre un " + NOMBRE[c.virusDeriva] + "."));
+      var cir = M.circuitoDe(e);
+      r.appendChild(el("p", "note", "En la deriva, otro y producción quedan donde estaban. Y si sigue sin resolverse, da vueltas en este circuito, que nunca pasa por " +
+        NOMBRE[c.discursoBase] + ": " + cir.map(function (x) { return NOMBRE[x]; }).join(" → ") + " → " + NOMBRE[cir[0]] + "."));
     }
     if (e !== "iniciado") {
       r.appendChild(el("h3", null, "Ruta al discurso iniciado"));

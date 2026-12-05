@@ -105,6 +105,14 @@ Si no se resuelve, deriva en dos pasos:
 
 Las derivas van de a pares: canalla y new age derivan uno en el otro, y lo mismo cínico y estafatonto.
 
+**Por qué la deriva no resuelve.** Tres razones que salen de las fichas y que el script verifica:
+
+1. Volver al discurso base deshace la operación que armó el virus. La deriva es otra operación.
+2. En la deriva, **otro y producción no se mueven**: el que recibe sigue en el mismo casillero produciendo lo mismo. Solo cambia qué se muestra arriba. En el base cambian los dos.
+3. Siguiendo derivas se entra en un **circuito** de cuatro pasos que vuelve al punto de partida y nunca pasa por el discurso base de sus virus: canalla → amo → new age → falso iniciado → canalla, y cínico → universitario → estafatonto → histérico → cínico.
+
+El "falso iniciado" tiene el mismo matema que el iniciado: lo que lo hace falso es cómo se llegó. Que después de la deriva venga necesariamente el segundo virus lo afirma el material; las fichas solo muestran que ese paso existe.
+
 **El discurso deriva no es una versión sana.** Llevar un canalla al amo, por ejemplo consiguiendo que el otro dé una orden clara, no lo resuelve: es su deriva y abre un new age. El script lo verifica con `aterrizaje <virus> <discurso>`.
 
 ### Los tres movimientos de la salida
@@ -148,4 +156,5 @@ JSON, sin texto alrededor:
 ## Pendientes del marco
 
 - **Estafatonto moderno** (`a/$ → S2/S1`, "el saber esconde un amo"): el material lo trae como variante. El script todavía no lo reconoce y lo rechaza.
+- **Quién enuncia en la segunda deriva:** si pasa a hablar la otra persona o la misma desde otro lugar. Ver `ejemplos.md` en la skill del tutor.
 - **Giros peirceanos y cuadrantes** (posible, imposible, contingente, necesario): están en el material, pero no están incorporados al procedimiento.

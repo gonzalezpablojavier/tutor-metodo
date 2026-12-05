@@ -56,6 +56,9 @@ No encontré fuente pública para esto; se toma tal como lo da el material:
 - Las lecturas de referencia del banco de escenas.
 - La observación de que las derivas van de a pares (canalla con new age, cínico con estafatonto). Sale de las tablas del material, pero el material no lo dice.
 - Las rutas al analítico calculadas por giros.
+- El circuito de derivas y las tres razones de por qué la deriva no resuelve. Se deducen de las tablas del material y están verificadas por tests, pero el material no las formula.
+- Los recorridos de `ejemplos.md` (vacaciones, panadería): situaciones inventadas.
+- La lectura de que en la segunda deriva enuncia la otra persona: es una conjetura, pendiente de que el usuario la defina.
 
 ## 5. Del material que no se pudo leer o no se usa
 

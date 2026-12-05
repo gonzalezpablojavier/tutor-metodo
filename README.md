@@ -54,5 +54,6 @@ npm run build:cli
   al pasar de tribunal a tutor. Está testeado; borrarlo si el tribunal no vuelve.
 - El estafatonto moderno (`a/$ → S2/S1`) figura en el material y el script lo rechaza.
 - Los giros peirceanos del material no están incorporados.
+- Queda abierto quién enuncia en la segunda deriva.
 - La lectura de referencia de la escena 4 del banco (el plato) no fue revisada.
 - En el JSON, el objeto con los cuatro casilleros se sigue llamando `lugares`.
