@@ -26,6 +26,19 @@ import {
   type Revision,
   type Voto,
 } from './tribunal/index.js';
+import {
+  DAR_RESPUESTA,
+  FUERZAS,
+  PASOS,
+  POLOS,
+  PREMISAS_ETICAS,
+  REGISTROS_POR_FALTA,
+  WU_WEI,
+  hipotesisTecnicaPorPosicion,
+  hipotesisVerboDelVirus,
+  paso,
+  type Fuerza,
+} from './ensenanza/index.js';
 
 interface EntradaResolver {
   votos: { jurado: string; analisis: Analisis }[];
@@ -42,7 +55,11 @@ const USO = `Uso:
   marco.mjs aterrizaje <virus> <discurso>   Dice si llevar ese virus a ese discurso lo resuelve o lo deriva
   marco.mjs comparar  < lecturas.json   Compara la lectura propia con la segunda lectura, lugar por lugar
   marco.mjs registrar [archivo] < practica.json   Guarda una práctica en el registro
-  marco.mjs progreso  [archivo]         Aciertos por lugar a lo largo de las prácticas`;
+  marco.mjs progreso  [archivo]         Aciertos por lugar a lo largo de las prácticas
+  marco.mjs polos                       Los cuatro polos, casillero por casillero, y los registros según la falta
+  marco.mjs wuwei [fuerza]              Qué respuesta va frente a cada fuerza
+  marco.mjs paso [n]                    Los 11 pasos, o uno, con su herramienta
+  marco.mjs etica                       Premisas éticas de la negociación y orden para dar respuesta`;
 
 const REGISTRO = 'practicas/registro.jsonl';
 
@@ -103,6 +120,13 @@ function ejecutar(comando: string | undefined, argumento: string | undefined): u
         ...rutasAlAnalitico(estructura),
         cadena: esVirus(estructura) ? cadenaDe(estructura) : null,
         circuito: esVirus(estructura) ? circuitoDe(estructura) : null,
+        hipotesisAValidar: esVirus(estructura)
+          ? {
+              verbo: hipotesisVerboDelVirus(estructura),
+              wuWeiFrenteAlVirus: hipotesisTecnicaPorPosicion('virus').tecnica,
+              wuWeiFrenteALaDeriva: hipotesisTecnicaPorPosicion('discursoDeriva').tecnica,
+            }
+          : null,
       };
     }
 
@@ -162,6 +186,23 @@ function ejecutar(comando: string | undefined, argumento: string | undefined): u
 
     case 'progreso':
       return resumirProgreso(leerRegistro(argumento ?? REGISTRO).map((p) => p.comparacion));
+
+    case 'polos':
+      return { polos: POLOS, registrosPorFalta: REGISTROS_POR_FALTA };
+
+    case 'wuwei': {
+      if (argumento === undefined) return WU_WEI;
+      if (!FUERZAS.includes(argumento as Fuerza)) {
+        throw new Error(`Fuerza desconocida. Opciones: ${FUERZAS.join(', ')}`);
+      }
+      return WU_WEI[argumento as Fuerza];
+    }
+
+    case 'paso':
+      return argumento === undefined ? PASOS : paso(Number(argumento));
+
+    case 'etica':
+      return { premisas: PREMISAS_ETICAS, darRespuesta: DAR_RESPUESTA };
 
     default:
       throw new Error(USO);

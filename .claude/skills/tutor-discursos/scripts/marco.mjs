@@ -169,10 +169,10 @@ function rutaMasCorta(origen, permitirGiroAtras) {
       if (en === DESTINO) {
         return { pasos, usaGiroAtras: pasos.some((p) => p.movimiento === "giroAtras") };
       }
-      for (const paso of movimientosDesde(en, permitirGiroAtras)) {
-        if (visitadas.has(paso.hasta)) continue;
-        visitadas.add(paso.hasta);
-        siguiente.push({ en: paso.hasta, pasos: [...pasos, paso] });
+      for (const paso2 of movimientosDesde(en, permitirGiroAtras)) {
+        if (visitadas.has(paso2.hasta)) continue;
+        visitadas.add(paso2.hasta);
+        siguiente.push({ en: paso2.hasta, pasos: [...pasos, paso2] });
       }
     }
     frontera = siguiente;
@@ -346,6 +346,207 @@ function resumirProgreso(comparaciones) {
   };
 }
 
+// src/ensenanza/polos.ts
+var POLOS = {
+  produccion: {
+    nombre: "Resultado",
+    pregunta: "\xBFQu\xE9 resultado quiero?",
+    mercader: "Plan, el M\xE9todo",
+    poloPsiquico: "Ley",
+    categoria: "Deseo",
+    enLaFalta: "Operaci\xF3n",
+    plano: null
+  },
+  agente: {
+    nombre: "Adonde",
+    pregunta: "\xBFQu\xE9? \xBFAd\xF3nde me estoy dirigiendo en realidad?",
+    mercader: "Estrategia",
+    poloPsiquico: "Objeto",
+    categoria: "Demanda",
+    enLaFalta: "Objeto",
+    plano: "f\xEDsico"
+  },
+  otro: {
+    nombre: "Por donde",
+    pregunta: "\xBFC\xF3mo? \xBFPor d\xF3nde avanzo?",
+    mercader: "T\xE1ctica",
+    poloPsiquico: "Ser",
+    categoria: "Necesidad",
+    enLaFalta: "Apariencia",
+    plano: "energ\xE9tico"
+  },
+  verdad: {
+    nombre: "Desde donde",
+    pregunta: "\xBFDesde d\xF3nde arranco: desde lo propio o indiferenciado en lo del Otro?",
+    mercader: "Desde donde",
+    poloPsiquico: "Sujeto",
+    categoria: "Sujeto",
+    enLaFalta: "Acci\xF3n",
+    plano: "ps\xEDquico"
+  }
+};
+var REGISTROS_POR_FALTA = {
+  privacion: { verdad: "real", agente: "simb\xF3lico", otro: "imaginario" },
+  frustracion: { verdad: "imaginario", agente: "real", otro: "simb\xF3lico" },
+  castracion: { verdad: "simb\xF3lico", agente: "imaginario", otro: "real" }
+};
+
+// src/ensenanza/wuwei.ts
+var FUERZAS = ["orientada", "opuesta", "pasiva", "activa"];
+var WU_WEI = {
+  orientada: {
+    tecnica: "est\xEDmulo",
+    cuadrante: "contingente",
+    materia: "receptiva",
+    consigna: "Est\xE9 orientada a mi resultado o a otro, estimulo. Si va a otro lado, muestro las ventajas de adonde quiero llegar. Ni me opongo ni me resigno."
+  },
+  opuesta: {
+    tecnica: "inversi\xF3n",
+    cuadrante: "necesario",
+    materia: "impermeable",
+    consigna: "Si s\xE9 que se va a oponer, propongo lo invertido a lo que quiero, pero m\xE1s forzado."
+  },
+  pasiva: {
+    tecnica: "semblanteo",
+    cuadrante: "imposible",
+    materia: "permeable",
+    consigna: "Ante la indiferencia, muestro m\xE1s desinter\xE9s."
+  },
+  activa: {
+    tecnica: "derivaci\xF3n",
+    cuadrante: "posible",
+    materia: "transparente",
+    consigna: "Hay inter\xE9s, pero sin orientar. Derivo para orientarlo a favor de mi resultado."
+  }
+};
+var CUADRANTE_DE_POSICION = {
+  discursoBase: "imposible",
+  virus: "contingente",
+  discursoDeriva: "necesario",
+  virusDeriva: "posible"
+};
+function hipotesisTecnicaPorPosicion(posicion) {
+  const cuadrante = CUADRANTE_DE_POSICION[posicion];
+  const fuerza = FUERZAS.find((f) => WU_WEI[f].cuadrante === cuadrante);
+  if (!fuerza) throw new Error(`Sin t\xE9cnica para el cuadrante ${cuadrante}`);
+  return WU_WEI[fuerza];
+}
+
+// src/ensenanza/paradigmas.ts
+var VERBO_DEL_PARADIGMA = {
+  ciencia: "no s\xE9",
+  politica: "no puedo",
+  economia: "no tengo",
+  religion: "no debo"
+};
+var PARADIGMA_DEL_VIRUS = {
+  cinico: "religion",
+  estafatonto: "politica",
+  canalla: "economia",
+  newAge: "ciencia"
+};
+function hipotesisVerboDelVirus(virus) {
+  return VERBO_DEL_PARADIGMA[PARADIGMA_DEL_VIRUS[virus]];
+}
+
+// src/ensenanza/pasos.ts
+var PASOS = [
+  {
+    numero: 1,
+    nombre: "La Idea",
+    deQueSeTrata: "Desde d\xF3nde nos dirigimos al resultado. La idea es una imagen que viene de Otro: para perseguirla se persigue el Adonde del Otro.",
+    herramienta: "Diagrama de Peirce b\xE1sico",
+    preguntaDelTutor: "\xBFQu\xE9 resultado quer\xE9s, y de qui\xE9n viene esa imagen?"
+  },
+  {
+    numero: 2,
+    nombre: "La Palabra",
+    deQueSeTrata: "Al nombrar el resultado, la palabra muestra ad\xF3nde se est\xE1 yendo en realidad. Se escucha el desv\xEDo.",
+    herramienta: "Discursos y virus discursivos",
+    preguntaDelTutor: "Decilo en una frase. \xBFAd\xF3nde lleva esa frase, tal como la dijiste?"
+  },
+  {
+    numero: 3,
+    nombre: "La Forma",
+    deQueSeTrata: "Por d\xF3nde nos dirigimos. No hace falta saber c\xF3mo: se alinean los afectos con lo dicho y el camino se despliega.",
+    herramienta: "Registros anudados",
+    preguntaDelTutor: "\xBFC\xF3mo te sent\xEDs respecto de eso que dijiste?"
+  },
+  {
+    numero: 4,
+    nombre: "La Cosa",
+    deQueSeTrata: "Aparece una se\xF1al que, como un or\xE1culo, muestra ad\xF3nde se est\xE1 yendo en realidad. Arranque bif\xE1sico: suerte, cambio de concepci\xF3n y obst\xE1culo.",
+    herramienta: "Tres tiempos l\xF3gicos",
+    preguntaDelTutor: "\xBFQu\xE9 apareci\xF3 desde que lo dijiste: algo que acerca o algo que desv\xEDa?"
+  },
+  {
+    numero: 5,
+    nombre: "El Combate",
+    deQueSeTrata: "Dirigirse innegociablemente adonde se situ\xF3, diga lo que diga la se\xF1al. Armas de la esfinge: combate hacia afuera, espera y justificaci\xF3n.",
+    herramienta: "Diagrama de Peirce total",
+    preguntaDelTutor: "\xBFCon cu\xE1l de las tres te est\xE1s frenando: pelear afuera, esperar o justificarte?"
+  },
+  {
+    numero: 6,
+    nombre: "La Energ\xEDa",
+    deQueSeTrata: "Lo sutil dirige a lo denso: lo ps\xEDquico a lo energ\xE9tico, y lo energ\xE9tico a lo f\xEDsico. Nunca al rev\xE9s.",
+    herramienta: "Grafo Nave",
+    preguntaDelTutor: "\xBFEst\xE1s intentando arreglar desde afuera algo que no resolviste en la palabra?"
+  },
+  {
+    numero: 7,
+    nombre: "La Casualidad",
+    deQueSeTrata: "Llega algo, ya no solo se\xF1ales. Se usa la casualidad para dar el paso siguiente; no se deja uno llevar por ella.",
+    herramienta: "Categor\xEDas de la falta",
+    preguntaDelTutor: "\xBFLa casualidad te acerca al resultado, o te est\xE1s dejando llevar por ella?"
+  },
+  {
+    numero: 8,
+    nombre: "La Negociaci\xF3n",
+    deQueSeTrata: "Tu Adonde es mi Por donde. Del guerrero al mercader: estrategia y t\xE1ctica, con la cu\xE1druple premisa \xE9tica.",
+    herramienta: "Wu Wei",
+    preguntaDelTutor: "\xBFQu\xE9 demanda el que ten\xE9s enfrente, y c\xF3mo est\xE1 su fuerza respecto de tu resultado?"
+  },
+  {
+    numero: 9,
+    nombre: "Concluir",
+    deQueSeTrata: "Examen final: vuelven todas las esfinges como proyecci\xF3n de los propios miedos. Si ya est\xE1n superadas, se sigue caminando.",
+    herramienta: "Cuadro de sexuaci\xF3n",
+    preguntaDelTutor: "\xBFQu\xE9 volvi\xF3 a aparecer de lo que antes te fren\xF3?"
+  },
+  {
+    numero: 10,
+    nombre: "La Magia",
+    deQueSeTrata: "Quien lleg\xF3 custodia la puerta: qu\xE9 entra y qu\xE9 no. Tres preguntas: qu\xE9 filtr\xE9, qu\xE9 vi y no filtr\xE9, qu\xE9 me parec\xEDa defendible y ahora debo filtrar.",
+    herramienta: "El s\xEDntoma",
+    preguntaDelTutor: "\xBFQu\xE9 dejaste afuera para llegar, y c\xF3mo te asegur\xE1s de que siga afuera?"
+  },
+  {
+    numero: 11,
+    nombre: "El Maestro",
+    deQueSeTrata: "Valorizar el logro.",
+    herramienta: null,
+    preguntaDelTutor: "\xBFQu\xE9 lograste, dicho sin achicarlo?"
+  }
+];
+function paso(numero) {
+  const encontrado = PASOS.find((p) => p.numero === numero);
+  if (!encontrado) throw new Error(`No existe el paso ${numero}. Van del 1 al ${PASOS.length}.`);
+  return encontrado;
+}
+var PREMISAS_ETICAS = [
+  "Jam\xE1s se trata de apuntar a cambiar al otro.",
+  "Pase lo que pase, se gane o se pierda la negociaci\xF3n, seguir dirigi\xE9ndose al resultado que se quiere es innegociable.",
+  "Nunca jam\xE1s mi resultado depende del que tengo enfrente en la negociaci\xF3n.",
+  "Mentir es mal m\xE9todo."
+];
+var DAR_RESPUESTA = [
+  { nombre: "Retropropulsi\xF3n", donde: "polo inferior", queSeHace: "Ver lo id\xE9ntico entre yo y eso a lo que tengo que dar respuesta." },
+  { nombre: "Expulsi\xF3n", donde: "intern-otro", queSeHace: "Expulsarme de actuar eso que pienso repudiar." },
+  { nombre: "Repulsi\xF3n", donde: "extern-otro", queSeHace: "Repudiarlo afuera." },
+  { nombre: "Impulsi\xF3n", donde: "polo superior", queSeHace: "Los apuntes solo la nombran." }
+];
+
 // src/cli.ts
 var USO = `Uso:
   marco.mjs validar   < analisis.json   Valida un voto o un fallo y deriva su estructura y su ruta
@@ -354,7 +555,11 @@ var USO = `Uso:
   marco.mjs aterrizaje <virus> <discurso>   Dice si llevar ese virus a ese discurso lo resuelve o lo deriva
   marco.mjs comparar  < lecturas.json   Compara la lectura propia con la segunda lectura, lugar por lugar
   marco.mjs registrar [archivo] < practica.json   Guarda una pr\xE1ctica en el registro
-  marco.mjs progreso  [archivo]         Aciertos por lugar a lo largo de las pr\xE1cticas`;
+  marco.mjs progreso  [archivo]         Aciertos por lugar a lo largo de las pr\xE1cticas
+  marco.mjs polos                       Los cuatro polos, casillero por casillero, y los registros seg\xFAn la falta
+  marco.mjs wuwei [fuerza]              Qu\xE9 respuesta va frente a cada fuerza
+  marco.mjs paso [n]                    Los 11 pasos, o uno, con su herramienta
+  marco.mjs etica                       Premisas \xE9ticas de la negociaci\xF3n y orden para dar respuesta`;
 var REGISTRO = "practicas/registro.jsonl";
 function fichasDe(a) {
   return {
@@ -392,7 +597,12 @@ function ejecutar(comando, argumento) {
       return {
         ...rutasAlAnalitico(estructura),
         cadena: esVirus(estructura) ? cadenaDe(estructura) : null,
-        circuito: esVirus(estructura) ? circuitoDe(estructura) : null
+        circuito: esVirus(estructura) ? circuitoDe(estructura) : null,
+        hipotesisAValidar: esVirus(estructura) ? {
+          verbo: hipotesisVerboDelVirus(estructura),
+          wuWeiFrenteAlVirus: hipotesisTecnicaPorPosicion("virus").tecnica,
+          wuWeiFrenteALaDeriva: hipotesisTecnicaPorPosicion("discursoDeriva").tecnica
+        } : null
       };
     }
     case "aterrizaje": {
@@ -445,6 +655,19 @@ function ejecutar(comando, argumento) {
     }
     case "progreso":
       return resumirProgreso(leerRegistro(argumento ?? REGISTRO).map((p) => p.comparacion));
+    case "polos":
+      return { polos: POLOS, registrosPorFalta: REGISTROS_POR_FALTA };
+    case "wuwei": {
+      if (argumento === void 0) return WU_WEI;
+      if (!FUERZAS.includes(argumento)) {
+        throw new Error(`Fuerza desconocida. Opciones: ${FUERZAS.join(", ")}`);
+      }
+      return WU_WEI[argumento];
+    }
+    case "paso":
+      return argumento === void 0 ? PASOS : paso(Number(argumento));
+    case "etica":
+      return { premisas: PREMISAS_ETICAS, darRespuesta: DAR_RESPUESTA };
     default:
       throw new Error(USO);
   }
