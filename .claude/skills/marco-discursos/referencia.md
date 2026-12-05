@@ -68,6 +68,21 @@ Del Diagrama de Peirce, según la transcripción pública de una clase (https://
 - Para localizar se "pincha" un cuadrante a partir de la escucha de lo que la persona dice querer, y se contrasta con las siete lógicas escritas en cada cuadrante; se piden al menos tres coincidencias.
 - Esa clase deja para más adelante cómo se gira de un cuadrante a otro, y no nombra discursos ni fichas. Las siete lógicas de cada cuadrante no están incorporadas al proyecto.
 
+## 3 ter. Apuntes del usuario sobre la Enseñanza
+
+Seis notas del usuario, leídas el 5 de diciembre de 2026: *Lluvia Seca*, *El Otro Camino*, las 11 Leyes de la Luz, el mito de la caverna y el Logos, los 11 Pasos de la Magia, y un compilado (Wu Wei, tiempo, nombre propio, conducta-carácter-persona, categorías de la falta, la iniciación y los iniciados, nobles verdades). Son apuntes, no los libros. De ahí sale todo `ensenanza.md` y `once-pasos.md`, y además:
+
+- **Confirma los casilleros:** Resultado es el producto, Desde donde la verdad, Adonde el agente, Por donde el otro. Ya no depende de la lectura del asistente.
+- **Qué es cada polo:** objeto y demanda, ser y necesidad, ley y deseo, sujeto.
+- **Dónde van los discursos en el Método:** son la herramienta del paso 2, La Palabra. Wu Wei, la del paso 8.
+- **Corrige la ficha del lugar del otro:** "jamás se trata de apuntar a cambiar al otro" y "nunca mi resultado depende del que tengo enfrente". La ficha decía "llevar al otro a su base"; ahora habla de mover la posición propia.
+- **Fundamenta leer el virus primero en uno:** el orden para dar respuesta.
+- **Contradice un dato del primer documento:** los registros por casillero no son fijos; dependen de la falta. Pendiente.
+
+No se incorporaron: las notas sobre religiones y figuras religiosas, un papa, la guerra cognitiva y el análisis de una persona pública. Y de cuatro herramientas (Grafo Nave, registros anudados, cuadro de sexuación, síntoma) los apuntes solo traen el nombre.
+
+Ninguno de los seis apuntes toca los matemas de los virus, la cadena de derivas ni quién enuncia en la segunda.
+
 ## 3 bis. Dicho por el usuario, fuera del material
 
 - El S1 es una palabra, no una regla de acción. Ejemplo: buscar trabajo contra encontrar trabajo; el que busca polariza su inconsciente en buscar. La palabra elegida puede venir de un mandato familiar.
@@ -78,6 +93,9 @@ Del Diagrama de Peirce, según la transcripción pública de una clase (https://
 
 ## 4. Agregado en estas sesiones: lectura, no doctrina
 
+- **Hipótesis sin validar:** Wu Wei según la posición en la cadena (estímulo frente al virus, inversión frente a la deriva, semblanteo frente a la base, derivación frente al segundo virus), y los cuatro verbos como marca del virus (cínico "no debo", estafatonto "no puedo", canalla "no tengo", new age "no sé"). Salen de cruzar tablas del usuario; ninguna fuente hace ese cruce.
+- Las preguntas del tutor para cada uno de los 11 pasos, y los cuatro modos del tutor.
+- El límite de practicar inversión y semblanteo sin afirmaciones falsas: los apuntes no dicen cómo conviven con "mentir es mal método".
 - El cuadro de dirección (`A_a_B`, `B_a_A`) y polaridad (`NO_SI`, `SI_NO`) como forma de escribir las demandas cruzadas.
 - La fórmula para quien responde desde el lugar del otro: lo que dijo, lo que pasó, pregunta abierta, nada propio en el medio. Sirve para dejar de producir el objeto que el virus dicta; según el material, eso no es todavía resolver.
 - Los dos tropiezos: meter saber propio y obedecer una de las dos mitades.

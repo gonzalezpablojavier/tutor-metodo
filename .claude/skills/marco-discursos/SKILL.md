@@ -34,12 +34,16 @@ AGENTE      OTRO          ← manifiesto
 VERDAD     PRODUCCIÓN     ← oculto
 ```
 
-| Casillero | Coordenada | Registro | Qué pasa ahí |
-| --- | --- | --- | --- |
-| Agente | Adonde | Real | Lo que se pone acá manda: todo lo demás queda supeditado |
-| Otro | Por donde | Imaginario | Lo que cae acá no trae lo que se quiere, porque eso hay que producirlo |
-| Verdad | Desde donde | Simbólico | Lo oculto a partir de lo cual se ordena todo. De esto depende la producción |
-| Producción | Resultado | | Lo que se produce. En el material figura como "producto" |
+| Casillero | Polo | Pregunta | Polo psíquico | Categoría | Qué pasa ahí |
+| --- | --- | --- | --- | --- | --- |
+| Agente | Adonde | Qué | Objeto | Demanda | Lo que se pone acá manda: todo lo demás queda supeditado |
+| Otro | Por donde | Cómo | Ser | Necesidad | Lo que cae acá no trae lo que se quiere, porque eso hay que producirlo |
+| Verdad | Desde donde | Posición | Sujeto | Sujeto | Lo oculto a partir de lo cual se ordena todo: desde lo propio o desde lo del Otro. De esto depende la producción |
+| Producción | Resultado | | Ley | Deseo | Lo que se produce. En el material figura como "producto" |
+
+La correspondencia entre casilleros y polos la da la escuela, en la tabla de categorías de la falta de los apuntes del usuario.
+
+**Registros.** El primer documento da un registro fijo por casillero (agente real, otro imaginario, verdad simbólico). Los apuntes muestran que cambia según la falta sea privación, frustración o castración, y ninguna de las tres filas coincide con esos fijos. Hasta que el usuario lo aclare, no afirmar un registro por casillero. La tabla está en `ensenanza.md`.
 
 Los cuatro casilleros son fijos. Notación: `agente/verdad → otro/producción`. En el JSON la clave es `produccion` y el objeto que agrupa los cuatro se llama `lugares`.
 
@@ -159,4 +163,6 @@ JSON, sin texto alrededor:
 
 - **Estafatonto moderno** (`a/$ → S2/S1`, "el saber esconde un amo"): el material lo trae como variante. El script todavía no lo reconoce y lo rechaza.
 - **Quién enuncia en la segunda deriva:** si pasa a hablar la otra persona o la misma desde otro lugar. Ver `ejemplos.md` en la skill del tutor.
+- **Registro de cada casillero:** fijo según el primer documento, variable según la falta en los apuntes.
+- **Dos hipótesis del asistente, sin validar:** Wu Wei según la posición en la cadena, y los cuatro verbos ("no debo", "no puedo", "no tengo", "no sé") como marca de cada virus. Están en `ensenanza.md`. No usarlas para localizar.
 - **Giros peirceanos y cuadrantes** (posible, imposible, contingente, necesario): están en el material, pero no están incorporados al procedimiento.
