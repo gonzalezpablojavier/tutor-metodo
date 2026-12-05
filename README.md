@@ -39,6 +39,10 @@ Requiere Node 20 o superior. No hace falta instalar nada para practicar.
 
 Se lee la estructura, no la intención. Lo que se analiza es el discurso, no la persona.
 
+## Fuente
+
+La lógica de discursos, virus y derivas es enseñanza de José Luis Parise, escuela E.D.I.P.O. (edipo.org), apoyada en los cuatro discursos de Lacan. `.claude/skills/marco-discursos/referencia.md` separa qué viene de esa enseñanza, qué de Lacan y qué se agregó acá.
+
 ## Desarrollo
 
 ```bash

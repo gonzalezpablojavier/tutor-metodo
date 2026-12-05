@@ -7,7 +7,7 @@ description: Marco compartido de discursos, virus discursivos y derivas (fichas,
 
 Quien analiza una situación con esta lógica, sea el tutor, la segunda lectura o el fiscal, usa este marco y este formato.
 
-**Fuente.** El marco sale del material del usuario, "Discursos, virus y derivas". Si algo de acá choca con ese material o con lo que el usuario dice, mandan ellos. `referencia.md`, en esta misma carpeta, separa qué viene del material, qué es Lacan estándar y qué es lectura agregada.
+**Fuente.** El marco sale del material del usuario, "Discursos, virus y derivas", que recoge la enseñanza de José Luis Parise en la escuela E.D.I.P.O. (edipo.org). Si algo de acá choca con ese material o con lo que el usuario dice, mandan ellos. `referencia.md`, en esta misma carpeta, separa qué viene del material, qué es Lacan estándar y qué es lectura agregada.
 
 ## Reglas de lectura
 
@@ -119,7 +119,7 @@ El "falso iniciado" tiene el mismo matema que el iniciado: lo que lo hace falso 
 
 Frenar el virus o darle respuesta no alcanza: la formulación tiene que llegar al discurso iniciático.
 
-1. **Localizar** en qué está estancada la situación.
+1. **Localizar** en qué está estancada la situación. Criterio de la escuela para dar algo por localizado: escuchar lo que la persona dice y contrastarlo con las lógicas del cuadrante, con **al menos tres coincidencias**. Acá las señales disponibles son cinco: dirección, polaridad, y las tres marcas (con lo que NO, con el afecto, con el tiempo). Si menos de tres apuntan al mismo virus, no está localizado.
 2. **Desocultar** el virus y su demanda, y llevar la situación al discurso base.
 3. **Girar** hasta el discurso iniciado y formular desde ahí. Girar hacia atrás está permitido, pero exige tener mucho más clara la lógica.
 
@@ -131,6 +131,8 @@ La formulación iniciática (`a/S2 → $/S1`) se hace en primera persona, sobre 
 - **Producción `S1`:** ordeno mis propias palabras: elijo la palabra exacta que nombra adónde voy. No es una regla de conducta. La palabra que venía usando la sostenía el saber de la verdad, a menudo un mandato.
 
 En vez de buscar el objeto afuera, se mira qué es lo que a uno lo tiene como objeto.
+
+**El discurso base no es un lugar sin falla.** Resolver en el base es salir de la trampa del virus. En Lacan cada discurso tiene su propio tope, y en la enseñanza de la escuela ningún cuadrante es bueno o malo en sí: puede ser cárcel o cura según el contexto.
 
 ## Formato del análisis
 
