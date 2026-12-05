@@ -1,4 +1,4 @@
-import type { Discurso, Virus } from './cuadro.js';
+import type { Discurso, Estructura, Virus } from './cuadro.js';
 import type { Lugar } from './fichas.js';
 import { discursoBase, discursoDeriva, virusDeriva } from './operaciones.js';
 
@@ -34,6 +34,16 @@ export function cadenaDe(virus: Virus): Cadena {
     discursoDeriva: discursoDeriva(virus),
     virusDeriva: virusDeriva(virus),
   };
+}
+
+/**
+ * El circuito que se recorre siguiendo derivas sin resolver: virus, discurso deriva,
+ * segundo virus, su discurso deriva, y de vuelta al primero. Nunca pasa por el discurso
+ * base de ninguno de los dos virus.
+ */
+export function circuitoDe(virus: Virus): readonly Estructura[] {
+  const segundo = virusDeriva(virus);
+  return [virus, discursoDeriva(virus), segundo, discursoDeriva(segundo)];
 }
 
 export interface Aterrizaje {

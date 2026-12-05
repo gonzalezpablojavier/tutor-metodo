@@ -5,6 +5,9 @@ import {
   VIRUS,
   aterrizaje,
   cadenaDe,
+  circuitoDe,
+  discursoBase,
+  esVirus,
   virusDeriva,
 } from '../../src/marco/index.js';
 
@@ -64,5 +67,29 @@ describe('casilleros', () => {
   it('arriba lo manifiesto, abajo lo oculto', () => {
     expect([CASILLEROS.agente.fila, CASILLEROS.otro.fila]).toEqual(['manifiesto', 'manifiesto']);
     expect([CASILLEROS.verdad.fila, CASILLEROS.produccion.fila]).toEqual(['oculto', 'oculto']);
+  });
+});
+
+describe('por qué la deriva no resuelve', () => {
+  it.each(VIRUS)('al volver al base desde %s cambian otro y producción; en la deriva no', (v) => {
+    const { discursoBase: base, discursoDeriva: deriva } = cadenaDe(v);
+    expect(MATEMAS[base].otro).not.toBe(MATEMAS[v].otro);
+    expect(MATEMAS[base].produccion).not.toBe(MATEMAS[v].produccion);
+    expect(MATEMAS[deriva].otro).toBe(MATEMAS[v].otro);
+    expect(MATEMAS[deriva].produccion).toBe(MATEMAS[v].produccion);
+  });
+
+  it.each([
+    ['canalla', ['canalla', 'amo', 'newAge', 'iniciado']],
+    ['cinico', ['cinico', 'universitario', 'estafatonto', 'histerico']],
+  ] as const)('el circuito de %s se cierra en cuatro pasos', (v, esperado) => {
+    expect(circuitoDe(v)).toEqual(esperado);
+    expect(virusDeriva(virusDeriva(v))).toBe(v);
+  });
+
+  it.each(VIRUS)('el circuito de %s nunca pasa por el discurso base de sus virus', (v) => {
+    const circuito = circuitoDe(v);
+    const bases = circuito.filter(esVirus).map(discursoBase);
+    for (const base of bases) expect(circuito).not.toContain(base);
   });
 });

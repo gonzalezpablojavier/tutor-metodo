@@ -7,6 +7,7 @@ import {
   VIRUS,
   aterrizaje,
   cadenaDe,
+  circuitoDe,
   esVirus,
   rutasAlAnalitico,
   type Discurso,
@@ -101,6 +102,7 @@ function ejecutar(comando: string | undefined, argumento: string | undefined): u
       return {
         ...rutasAlAnalitico(estructura),
         cadena: esVirus(estructura) ? cadenaDe(estructura) : null,
+        circuito: esVirus(estructura) ? circuitoDe(estructura) : null,
       };
     }
 

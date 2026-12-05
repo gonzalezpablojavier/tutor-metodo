@@ -13,6 +13,7 @@ export {
   validarMatema,
   conservaElOrden,
   cadenaDe,
+  circuitoDe,
   aterrizaje,
   rutasAlAnalitico,
 } from './marco/index.js';

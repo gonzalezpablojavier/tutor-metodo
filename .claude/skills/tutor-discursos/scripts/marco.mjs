@@ -198,6 +198,10 @@ function cadenaDe(virus) {
     virusDeriva: virusDeriva(virus)
   };
 }
+function circuitoDe(virus) {
+  const segundo = virusDeriva(virus);
+  return [virus, discursoDeriva(virus), segundo, discursoDeriva(segundo)];
+}
 function aterrizaje(virus, discurso) {
   const cadena = cadenaDe(virus);
   if (discurso === cadena.discursoBase) return { tipo: "base", resuelto: true, abre: null };
@@ -387,7 +391,8 @@ function ejecutar(comando, argumento) {
       const estructura = argumento;
       return {
         ...rutasAlAnalitico(estructura),
-        cadena: esVirus(estructura) ? cadenaDe(estructura) : null
+        cadena: esVirus(estructura) ? cadenaDe(estructura) : null,
+        circuito: esVirus(estructura) ? circuitoDe(estructura) : null
       };
     }
     case "aterrizaje": {
