@@ -2,7 +2,11 @@ import type { Discurso, Estructura, Virus } from './cuadro.js';
 import type { Lugar } from './fichas.js';
 import { discursoBase, discursoDeriva, virusDeriva } from './operaciones.js';
 
-/** Qué es cada casillero, según el material de referencia. */
+/**
+ * Qué es cada casillero, según el material de referencia.
+ * Ojo con `registro`: es el del primer documento. Los apuntes de categorías de la falta
+ * muestran que cambia según la falta: ver REGISTROS_POR_FALTA en ensenanza/polos.ts.
+ */
 export const CASILLEROS: Readonly<
   Record<Lugar, { coordenada: string; registro: string | null; fila: 'manifiesto' | 'oculto' }>
 > = {
