@@ -6,6 +6,10 @@ Ficha de consulta para cuando el usuario está en el casillero del otro, frente 
 
 **Regla previa.** Mirar qué ficha le tocó y qué se puso a producir. Eso dice frente a qué está.
 
+**De qué se trata y de qué no.** Primera premisa ética de la escuela: *jamás se trata de apuntar a cambiar al otro*, y el resultado propio nunca depende del que está enfrente. Ningún "hacer" de esta ficha es una maniobra para que el otro cambie de discurso: son maneras de **mover la posición propia**, es decir, de dejar de ocupar el lugar que ese discurso reserva. Si el otro se mueve o no, es asunto de él. Cuando abajo dice que una frase "lleva a la base", léase: la situación, del lado de uno, queda parada ahí.
+
+**Antes de decir nada, dar respuesta.** Abstenerse de reaccionar, y en este orden: ver lo idéntico entre uno y eso; dejar de actuarlo uno; recién después repudiarlo afuera. Si el usuario quiere saltar directo a la frase para el otro, volver al primero.
+
 ## Frente a los cuatro discursos
 
 Ningún discurso es un lugar sin falla: cada uno tiene su tope. Lo que sigue es qué esperar de cada uno.
@@ -82,4 +86,5 @@ Le pide que le pida lo que no le va a dar. Queda como el que manda, y trabaja é
 
 - **Nunca producir el objeto que el virus dicta.** Ni más detalle, ni más soluciones, ni más reclamos. Lo producido no llega a tocar lo que originó el pedido.
 - **No explicarse ni diagnosticar al otro.** El que explica queda en falta; el que diagnostica metió saber propio.
-- **Llevar al otro a su base frena el virus. La resolución es la propia formulación iniciática,** y esa no depende de él.
+- **Pararse en la base frena el virus del lado de uno; no cambia al otro ni lo pretende. La resolución es la propia formulación iniciática,** y esa no depende de él.
+- **Si uno se descubre esperando que el otro cambie, ya le entregó el resultado.** Volver a la pregunta: ¿adónde me dirijo yo, pase lo que pase con él?
