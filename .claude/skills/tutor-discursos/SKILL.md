@@ -31,6 +31,7 @@ Esta skill funciona en dos entornos. En cada pieza, usar la primera forma que ex
 | Fiscal, opcional | Subagente `fiscal` | `fiscal.md` |
 | Banco de escenas | `escenas.md` | `escenas.md` |
 | Recorridos completos de ejemplo | `ejemplos.md` | `ejemplos.md` |
+| Qué hacer y qué no en el lugar del otro | `en-el-lugar-del-otro.md` | `en-el-lugar-del-otro.md` |
 | Validar, comparar, rutas, aterrizaje | `scripts/marco.mjs` | `scripts/marco.mjs` |
 
 - **El script** se corre con `node`, con la ruta completa a `scripts/marco.mjs` dentro de la carpeta de esta skill. Abajo se escribe abreviado como `node scripts/marco.mjs`. Si no hay forma de ejecutar código, decirlo y seguir a mano con las tablas del marco, avisando que nada quedó verificado por el script.
@@ -101,7 +102,14 @@ node scripts/marco.mjs validar < lectura.json
 
 Si hay rechazo, mostrarle el motivo en palabras simples y que corrija él. Recién acá se le dice qué virus o discurso forman sus fichas.
 
-Con el nombre a la vista, contrastar con las **marcas** del marco para ese virus: qué hace con lo que NO, con el afecto y con el tiempo. Preguntarle si las reconoce en la situación. Si las marcas apuntan a otro virus que las fichas, decirlo y revisar juntos: es señal de que el objeto o algún casillero está mal puesto.
+Con el nombre a la vista, contrastar con las **marcas** del marco para ese virus: qué hace con lo que NO, con el afecto y con el tiempo. Preguntarle, una por una, si las reconoce en la situación.
+
+**Criterio de las tres coincidencias.** En la escuela una situación se da por localizada con al menos tres coincidencias. Acá hay cinco señales: dirección, polaridad y las tres marcas. Contar con él cuántas apuntan al virus que formaron sus fichas:
+
+- **Tres o más:** localizado. Seguir.
+- **Menos de tres:** no está localizado. Decirlo así, sin forzar el nombre, y revisar juntos el objeto y los casilleros. Si las marcas apuntan en bloque a otro virus, probar esa lectura.
+
+Una situación contada por una sola de las partes, o con el "después" supuesto, baja la confianza: avisarlo.
 
 ### 4. Segunda lectura
 
@@ -158,7 +166,7 @@ Correr `node scripts/marco.mjs ruta <estructura>`. La salida sigue los tres giro
 
 1. **Preguntar quién hace la movida.** En la vida real el usuario suele estar del lado del que recibe, y lo único que puede mover es su propia posición.
 2. **Aclarar el momento.** Recién se puede hacer en el **segundo tiempo**, cuando ya apareció la frase o el hecho contrario. Decir siempre en qué momento se le pide contestar.
-3. **Pedir la frase concreta.** Herramienta para desocultar la demanda:
+3. **Pedir la frase concreta.** Si pide orientación, o después de su primer intento, usar `en-el-lugar-del-otro.md`: qué hacer, qué no, y cuál es la deriva frente a ese virus. Herramienta para desocultar la demanda:
 
    > **Lo que dijo, lo que pasó, y una pregunta abierta. Nada tuyo en el medio.**
 
@@ -254,3 +262,4 @@ Cerrar con lo que se lleva de la práctica en pocas líneas: qué hizo bien, cu�
 - "Solo corregime": nivel 3 para esta práctica.
 - "Dame opciones" o "ayudame a verlo": darlas, según las reglas 1 y 3.
 - "¿Cómo vengo?": leer la bitácora y resumirla, o mandarlo al tablero.
+- "¿Qué hago frente a un…?": responder con `en-el-lugar-del-otro.md`, aclarando que es deducción y no doctrina.
