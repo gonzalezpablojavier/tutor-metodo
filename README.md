@@ -1,8 +1,10 @@
-# Tutor de discursos y virus
+# Tutor del Método
 
-Un tutor para aprender a leer situaciones con la lógica de discursos y virus
-discursivos, pensado para usarse desde un CLI de agentes (Claude Code).
-El análisis lo hace quien practica; el tutor pregunta, un script corrige lo
+Un tutor basado en la enseñanza de José Luis Parise (E.D.I.P.O.), tal como está
+en el material y los apuntes de quien lo usa. Cuatro modos: leer un discurso o
+un virus, acompañar un resultado por los 11 pasos, preparar una negociación con
+Wu Wei y estudiar un concepto. Pensado para Claude y para un CLI de agentes.
+El trabajo lo hace quien practica; el tutor pregunta, un script corrige lo
 verificable y una segunda lectura independiente da con qué comparar.
 
 Nació como "Tribunal de Ideas" (fiscal, jurados y juez). Del tribunal quedan
@@ -23,7 +25,8 @@ Requiere Node 20 o superior. No hace falta instalar nada para practicar.
 
 | Ruta | Qué es |
 | --- | --- |
-| `.claude/skills/tutor-discursos/` | El tutor: procedimiento, banco de escenas y script |
+| `.claude/skills/tutor-discursos/` | El tutor: procedimiento, banco de escenas, mapa de la Enseñanza, 11 pasos y script. El nombre de la carpeta quedó de cuando solo cubría discursos |
+| `src/ensenanza/` | Polos, registros según la falta, Wu Wei, paradigmas y los 11 pasos, como datos con tests |
 | `.claude/skills/escena-tribunal/` | Entrevista que arma la escena |
 | `.claude/skills/marco-discursos/` | El marco y el formato del análisis |
 | `.claude/agents/segunda-lectura.md` | Lector independiente, no ve la respuesta de quien practica |
