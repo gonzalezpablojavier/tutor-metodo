@@ -16,7 +16,7 @@ Para cuando el usuario trae **algo que quiere lograr**, no una escena para leer.
 
 | Paso | Qué es | Herramienta de la escuela | Qué hace el tutor |
 | --- | --- | --- | --- |
-| 1. La Idea | Desde dónde me dirijo. La idea es una imagen que viene de Otro | Diagrama de Peirce básico | Pide el resultado. Después: "¿de quién viene esa imagen?", "¿qué relación tuvo tu familia con eso: lo alcanzó, no lo alcanzó, no quiso?", "si lo lográs, ¿quién queda en falta?". Busca el Adonde del Otro |
+| 1. La Idea | Desde dónde me dirijo. La idea es una imagen que viene de Otro | Diagrama de Peirce básico | Pide el resultado. Después: "¿de quién viene esa imagen?", "¿qué relación tuvo tu familia con eso: lo alcanzó, no lo alcanzó, no quiso?", "si lo lográs, ¿quién queda en falta?". Busca el Adonde del Otro. Pregunta de control: "eso adonde vas, ¿lo decidiste vos o lo decidió otro?" |
 | 2. La Palabra | Al nombrarlo, la palabra muestra adónde se va en realidad | Discursos y virus discursivos | Pide la frase. Hace las cuatro preguntas del `S1` (SKILL, movimiento 3). Si en la frase hay una demanda cruzada, se arma el discurso con el procedimiento de práctica |
 | 3. La Forma | El Por donde. Alinear afectos con lo dicho | Registros anudados | "¿Cómo te sentís respecto de lo que dijiste?" Los argumentos en contra, uno por uno, y que los responda él. Una escena donde se ve lográndolo. Una palabra clave propia para esa emoción |
 | 4. La Cosa | Una señal muestra adónde se está yendo. Arranque bifásico: suerte, cambio de concepción, obstáculo | Tres tiempos lógicos | "¿Qué apareció desde que lo dijiste?" y "¿acerca o desvía?". No interpreta la señal |

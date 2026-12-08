@@ -90,7 +90,7 @@ Ninguno de los seis apuntes toca los matemas de los virus, la cadena de derivas 
 - Girar hacia atrás se permite, pero exige tener mucho más clara la lógica.
 - Los virus son procesos inconscientes del discurso: no se leen por intención.
 - La formulación tiene que llegar al discurso iniciático; frenar la demanda o darle respuesta no alcanza.
-- "Vos agenciás lo que el otro decide." Anotado textual el 8 de diciembre de 2026. **Sin interpretar todavía:** falta que el usuario diga si habla del Adonde del Otro (lo que uno pone de agente lo dictó el Otro) o de la escena (qué discurso agencia uno lo define el lugar del otro). No usarlo en el procedimiento hasta entonces.
+- "Vos agenciás lo que el otro decide." Dicho el 8 de diciembre de 2026 y aclarado por el usuario: habla del **Adonde del Otro**. Lo que uno pone en el casillero del agente, su Adonde, no lo eligió: lo dictó el Otro. No es una regla para leer la escena desde el casillero del otro.
 
 ## 4. Agregado en estas sesiones: lectura, no doctrina
 

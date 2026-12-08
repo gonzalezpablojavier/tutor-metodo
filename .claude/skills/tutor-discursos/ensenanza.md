@@ -57,6 +57,8 @@ De cada cosa que ocurre, en estado natural, se registra el 10 %. Lo oculto deter
 
 ### El Adonde del Otro (ADO)
 
+**"Vos agenciás lo que el otro decide"** (dicho por el usuario): lo que uno pone de agente, su Adonde, en estado natural no lo eligió; lo dictó el Otro.
+
 Del paso 1, La Idea. La idea es una imagen que viene de Otro. Para perseguir un resultado se persigue una idea; para perseguir una idea se persigue a Otro, **su Adonde**. El psiquismo toma todo pegado: la casa, y la relación que la familia tuvo con la casa.
 
 - Ejemplos de inscripción, de los apuntes: "mamá tiene la casa porque se sacrificó", ADO sacrificio. "Mamá no la logró por culpa de papá derrochón", ADO derroche. "Mamá se enoja cuando la supero", entonces no logro la casa para no dejarla en falta.

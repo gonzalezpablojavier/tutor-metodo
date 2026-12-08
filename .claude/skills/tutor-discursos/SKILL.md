@@ -221,7 +221,7 @@ Cuatro preguntas, una por turno, en este orden:
 
 | Casillero | Ficha | Pregunta | Forma de la respuesta |
 | --- | --- | --- | --- |
-| Agente, el Adonde | `a` | "¿De qué quedaste puesto como objeto en esta situación?" | "Acá estoy puesto como ___" |
+| Agente, el Adonde | `a` | "¿De qué quedaste puesto como objeto en esta situación?" y después "eso que venías agenciando, ¿quién lo decidió?" | "Acá estoy puesto como ___" |
 | Verdad, el Desde donde | `S2` | "¿Qué saber te venía funcionando como verdad para aceptar ese lugar?" y después "¿Es así, o es un mito que podés cambiar? ¿Por cuál?" | "Venía creyendo que ___. Lo cambio por ___" |
 | Otro, el Por donde | `$` | "¿Entre qué dos cosas quedás partido? ¿Qué querés vos?" | "Quedo partido entre ___ y ___. Lo que quiero es ___" |
 | Producción, el Resultado | `S1` | Trabajo sobre la palabra exacta: ver abajo | Una frase propia, con la palabra que nombra adónde va |
