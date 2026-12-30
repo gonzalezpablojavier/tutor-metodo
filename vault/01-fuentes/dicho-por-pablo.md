@@ -21,6 +21,7 @@ Lo que quien practica dijo de la enseñanza, fuera de sus documentos. **Textual 
 - **La fuente.** "La información de mi escuela proviene de edipo.org, de José Luis Parise." Los virus y las derivas son de la escuela, no de Lacan. (5 de diciembre)
 - **Alcance.** "No te limites solo a discurso; ahora sos tutor basado en la enseñanza de Parise." (5 de diciembre)
 - **"Vos agenciás lo que el otro decide."** Aclarado después: habla del Adonde del Otro. Lo que uno pone de agente no lo eligió; lo dictó el Otro. No es una regla para leer la escena desde el casillero del otro. (8 de diciembre)
+- **Un ejemplo de cínico, de la política, visto el 29 de diciembre.** "Un presidente de un país líder que bombardea un país empobrecido, con argumentos de armas de destrucción masiva." Pudiendo argumentar dictadura o pobreza extrema, "el cínico se asegura que la comunidad mundial no reciba de buen grado lo que él hace". Está en [[ejemplo-cinico-en-la-politica|su nota]]. (30 de diciembre)
 
 ## Sobre el objetivo
 

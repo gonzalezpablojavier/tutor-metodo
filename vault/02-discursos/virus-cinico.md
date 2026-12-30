@@ -35,7 +35,7 @@ Es el virus del [[discurso-amo|amo]], `S1/$ → S2/a`. El agente `S1` queda en s
 - Te demando que NO recibas lo que SÍ te doy.
 - Te demando que NO recibas lo que SÍ me demandás.
 
-Dirección: el objeto va de quien habla al otro (`A_a_B`). Polaridad: NO arriba, SÍ después (`NO_SI`). Ejemplos en [[ejemplos-de-demandas-cruzadas|Ejemplos de demandas cruzadas]].
+Dirección: el objeto va de quien habla al otro (`A_a_B`). Polaridad: NO arriba, SÍ después (`NO_SI`). Ejemplos en [[ejemplos-de-demandas-cruzadas|Ejemplos de demandas cruzadas]]. Un ejemplo traído por quien practica: [[ejemplo-cinico-en-la-politica|el argumento que no se puede recibir]].
 
 ## Marcas para escucharlo
 
@@ -75,3 +75,4 @@ Es deducción del asistente, y mueve la posición propia: no apunta a cambiar al
 - [[recorrido-cinico-a-iniciado]]
 - [[banco-de-escenas]]
 - [[practicas-hechas]]
+- [[ejemplo-cinico-en-la-politica]]

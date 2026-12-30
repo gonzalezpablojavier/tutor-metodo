@@ -65,7 +65,8 @@ Antes de razonar algo nuevo: [[reglas-de-lectura|Reglas de lectura]] y [[correcc
 
 - [[banco-de-escenas|Banco de escenas]]: cuatro, una por virus.
 - [[recorridos|Recorridos de ejemplo]]: dos cadenas completas y una salida hasta el iniciado.
-- [[ejemplos-de-demandas-cruzadas|Ejemplos de demandas cruzadas]]: ocho, dos por virus.
+- [[ejemplos-de-demandas-cruzadas|Ejemplos de demandas cruzadas]]: ocho, dos por virus, inventados.
+- Ejemplos traídos por quien practica: [[ejemplo-cinico-en-la-politica|cínico, el argumento que no se puede recibir]].
 - [[practicas-hechas|Prácticas hechas]]: el regalo y el plato.
 - Casos reales, sin nombres: [[caso-un-jefe-en-discurso-de-amo|un jefe en discurso de amo]], [[caso-el-proyecto-y-el-tiempo-libre|el proyecto y el tiempo libre]].
 
