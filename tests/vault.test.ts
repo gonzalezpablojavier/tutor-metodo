@@ -9,7 +9,19 @@ import {
   escribirMatema,
   virusDe,
 } from '../src/marco/index.js';
-import { ARCHIVOS_DE_LA_SKILL, aplanar, enlacesDe, leerVault, listaDe, revisar, tituloDe, unir } from '../src/vault/vault.js';
+import {
+  ARCHIVOS_DE_LA_SKILL,
+  ESTADOS,
+  FUENTES,
+  TIPOS,
+  aplanar,
+  enlacesDe,
+  leerVault,
+  listaDe,
+  revisar,
+  tituloDe,
+  unir,
+} from '../src/vault/vault.js';
 
 const notas = leerVault('vault');
 const porClave = new Map(notas.filter((n) => n.frontmatter.clave).map((n) => [n.frontmatter.clave, n]));
@@ -24,11 +36,21 @@ describe('el vault está sano', () => {
     expect(revisar(notas)).toEqual([]);
   });
 
+  it('la guía para alimentar el vault existe, está enlazada desde el inicio y nombra las claves válidas', () => {
+    const guia = notas.find((n) => n.nombre === '00-COMO-ALIMENTAR');
+    const inicio = notas.find((n) => n.nombre === '00-INICIO');
+    expect(guia).toBeDefined();
+    expect(enlacesDe(inicio!.cuerpo)).toContain('00-COMO-ALIMENTAR');
+    for (const clave of [...TIPOS, ...FUENTES, ...ESTADOS]) {
+      expect(guia!.cuerpo, `la guía no nombra "${clave}"`).toContain(`\`${clave}\``);
+    }
+  });
+
   it('el inicio enlaza todas las carpetas', () => {
     const inicio = notas.find((n) => n.nombre === '00-INICIO');
     expect(inicio).toBeDefined();
     const destinos = new Set(enlacesDe(inicio!.cuerpo));
-    const carpetas = new Set(notas.map((n) => n.ruta.split('/')[0]).filter((c) => c !== '00-INICIO.md'));
+    const carpetas = new Set(notas.filter((n) => n.ruta.includes('/')).map((n) => n.ruta.split('/')[0]));
     for (const carpeta of carpetas) {
       const alguna = notas.some((n) => n.ruta.startsWith(`${carpeta}/`) && destinos.has(n.nombre));
       expect(alguna, `00-INICIO no enlaza ninguna nota de ${carpeta}`).toBe(true);

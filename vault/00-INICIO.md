@@ -90,10 +90,6 @@ Lo que los apuntes traen y el tutor no usa como herramienta.
 
 ## Cómo se agrega algo
 
-1. **Un dato suelto de quien practica:** textual y con fecha en [[dicho-por-pablo|Dicho por Pablo]]. Si admite más de una lectura, se pregunta antes de usarlo.
-2. **Después**, a la nota del concepto, con la fuente correcta en la cabecera. Una idea por nota; si no hay nota, se crea y se enlaza desde acá.
-3. **Una corrección:** se arregla la nota y se suma una fila en [[correcciones-al-asistente|Correcciones al asistente]].
-4. **Una pregunta que se cierra:** se borra de [[preguntas-abiertas|Preguntas abiertas]].
-5. `npm test` antes de cada commit: revisa enlaces rotos, notas huérfanas, y que los matemas del vault sean los del código.
+La guía completa está en [[00-COMO-ALIMENTAR|Cómo alimentar el vault]]: qué entra, adónde va cada cosa, el molde de una nota y cómo pedírselo al asistente.
 
-Los nombres de archivo son únicos en todo el vault, y los enlaces van por nombre: `[[nombre|texto]]`. Dentro de una tabla, la barra se escapa: `[[nombre\|texto]]`.
+En corto: **primero textual y con fecha, después se pregunta si hay dos lecturas, y recién después va a la nota del concepto.** `npm test` antes de cada commit.
