@@ -7,7 +7,7 @@ description: Marco compartido de discursos, virus discursivos y derivas (fichas,
 
 Quien analiza una situación con esta lógica, sea el tutor, la segunda lectura o el fiscal, usa este marco y este formato.
 
-**Fuente.** El marco sale del material del usuario, "Discursos, virus y derivas", que recoge la enseñanza de José Luis Parise en la escuela E.D.I.P.O. (edipo.org). Si algo de acá choca con ese material o con lo que el usuario dice, mandan ellos. `referencia.md`, en esta misma carpeta, separa qué viene del material, qué es Lacan estándar y qué es lectura agregada.
+**Fuente.** El marco sale del material del usuario, "Discursos, virus y derivas", que recoge la enseñanza de José Luis Parise en la escuela E.D.I.P.O. (edipo.org). Si algo de acá choca con ese material o con lo que el usuario dice, mandan ellos. `vault/01-fuentes/` separa qué viene del material, qué es Lacan estándar y qué es lectura agregada; en la skill empaquetada es `referencia.md`. Cada discurso y cada virus tiene además su nota en `vault/02-discursos/`: esta página es la versión compacta, y un test verifica que los matemas coincidan.
 
 ## Reglas de lectura
 
@@ -43,7 +43,7 @@ VERDAD     PRODUCCIÓN     ← oculto
 
 La correspondencia entre casilleros y polos la da la escuela, en la tabla de categorías de la falta de los apuntes del usuario.
 
-**Registros.** El primer documento da un registro fijo por casillero (agente real, otro imaginario, verdad simbólico). Los apuntes muestran que cambia según la falta sea privación, frustración o castración, y ninguna de las tres filas coincide con esos fijos. Hasta que el usuario lo aclare, no afirmar un registro por casillero. La tabla está en `ensenanza.md`.
+**Registros.** El primer documento da un registro fijo por casillero (agente real, otro imaginario, verdad simbólico). Los apuntes muestran que cambia según la falta sea privación, frustración o castración, y ninguna de las tres filas coincide con esos fijos. Hasta que el usuario lo aclare, no afirmar un registro por casillero. La tabla está en la nota de categorías de la falta del vault (`ensenanza.md` en la skill empaquetada).
 
 Los cuatro casilleros son fijos. Notación: `agente/verdad → otro/producción`. En el JSON la clave es `produccion` y el objeto que agrupa los cuatro se llama `lugares`.
 
@@ -162,7 +162,7 @@ JSON, sin texto alrededor:
 ## Pendientes del marco
 
 - **Estafatonto moderno** (`a/$ → S2/S1`, "el saber esconde un amo"): el material lo trae como variante. El script todavía no lo reconoce y lo rechaza.
-- **Quién enuncia en la segunda deriva:** si pasa a hablar la otra persona o la misma desde otro lugar. Ver `ejemplos.md` en la skill del tutor.
+- **Quién enuncia en la segunda deriva:** si pasa a hablar la otra persona o la misma desde otro lugar. Ver `vault/08-abierto/`.
 - **Registro de cada casillero:** fijo según el primer documento, variable según la falta en los apuntes.
-- **Dos hipótesis del asistente, sin validar:** Wu Wei según la posición en la cadena, y los cuatro verbos ("no debo", "no puedo", "no tengo", "no sé") como marca de cada virus. Están en `ensenanza.md`. No usarlas para localizar.
+- **Dos hipótesis del asistente, sin validar:** Wu Wei según la posición en la cadena, y los cuatro verbos ("no debo", "no puedo", "no tengo", "no sé") como marca de cada virus. Están en `vault/08-abierto/hipotesis-del-asistente.md`. No usarlas para localizar.
 - **Giros peirceanos y cuadrantes** (posible, imposible, contingente, necesario): están en el material, pero no están incorporados al procedimiento.

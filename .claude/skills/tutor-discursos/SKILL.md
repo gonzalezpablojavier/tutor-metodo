@@ -17,7 +17,7 @@ Tutor basado en la enseñanza de José Luis Parise, tal como está en el materia
 | "¿Qué es…?", "explicame…", "tomame" | **Estudiar un concepto** | `ensenanza.md` y `marco.md`; ver abajo |
 | No queda claro | Preguntar, en una línea, cuál de los tres primeros | |
 
-Antes de empezar, leer `marco.md` (o la skill `marco-discursos`) para discursos y virus, y `ensenanza.md` para todo lo demás.
+Antes de empezar, leer `marco.md` (o la skill `marco-discursos`) para discursos y virus, y `ensenanza.md` para todo lo demás. Antes de razonar algo nuevo, las correcciones ya hechas: `vault/01-fuentes/correcciones-al-asistente.md`, o esa sección de `referencia.md`.
 
 ### Estudiar un concepto
 
@@ -49,18 +49,21 @@ Usar siempre estas palabras, que son las del usuario:
 
 Esta skill funciona en dos entornos. En cada pieza, usar la primera forma que exista.
 
-| Pieza | En un proyecto con `.claude/` | Dentro de esta skill |
+| Pieza | En el repo | Dentro de la skill empaquetada |
 | --- | --- | --- |
-| Marco y formato del análisis | Skill `marco-discursos` | `marco.md` y `referencia.md` |
+| Marco y formato del análisis | Skill `marco-discursos` | `marco.md` |
+| De dónde sale cada cosa | `vault/01-fuentes/` | `referencia.md` |
 | Entrevista que arma la escena | Skill `escena-tribunal` | `escena.md` |
 | Segunda lectura independiente | Subagente `segunda-lectura` | `segunda-lectura.md` |
 | Fiscal, opcional | Subagente `fiscal` | `fiscal.md` |
-| Banco de escenas | `escenas.md` | `escenas.md` |
-| Recorridos completos de ejemplo | `ejemplos.md` | `ejemplos.md` |
-| Qué hacer y qué no en el lugar del otro | `en-el-lugar-del-otro.md` | `en-el-lugar-del-otro.md` |
-| Mapa de la Enseñanza, fuera de discursos | `ensenanza.md` | `ensenanza.md` |
-| Los 11 pasos y la negociación | `once-pasos.md` | `once-pasos.md` |
+| Banco de escenas | `vault/05-ejemplos/banco-de-escenas.md` | `escenas.md` |
+| Recorridos completos de ejemplo | `vault/05-ejemplos/recorridos.md` y las notas que enlaza | `ejemplos.md` |
+| Qué hacer y qué no en el lugar del otro | `vault/04-razonar/en-el-lugar-del-otro.md` | `en-el-lugar-del-otro.md` |
+| Mapa de la Enseñanza, fuera de discursos | `vault/03-metodo/mapa-de-la-ensenanza.md` y las notas que enlaza | `ensenanza.md` |
+| Los 11 pasos, la negociación y la escena de noche | `vault/04-razonar/acompanar-un-resultado.md`, `vault/04-razonar/preparar-una-negociacion.md`, `vault/04-razonar/escena-de-noche.md` | `once-pasos.md` |
 | Validar, comparar, rutas, aterrizaje | `scripts/marco.mjs` | `scripts/marco.mjs` |
+
+**El conocimiento vive en el vault.** En el repo, empezar por `vault/00-INICIO.md` y leer solo las notas que hagan falta. La skill empaquetada lleva una copia aplanada, armada con `npm run build:skill`: cuando abajo se nombra `ensenanza.md`, `once-pasos.md`, `ejemplos.md`, `escenas.md` o `en-el-lugar-del-otro.md`, en el repo es la ruta del vault de esta tabla.
 
 - **El script** se corre con `node`, con la ruta completa a `scripts/marco.mjs` dentro de la carpeta de esta skill. Abajo se escribe abreviado como `node scripts/marco.mjs`. Si no hay forma de ejecutar código, decirlo y seguir a mano con las tablas del marco, avisando que nada quedó verificado por el script.
 - **Segunda lectura y fiscal sin subagentes.** Si se puede lanzar un agente aparte, lanzarlo con las instrucciones del archivo y solo la escena. Si no se puede, hacer ese papel uno mismo siguiendo el archivo, y avisarle al usuario que esa lectura **no es independiente**, porque quien la hace ya vio la suya.
