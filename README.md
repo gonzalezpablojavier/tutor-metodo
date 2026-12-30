@@ -25,16 +25,20 @@ Requiere Node 20 o superior. No hace falta instalar nada para practicar.
 
 | Ruta | Qué es |
 | --- | --- |
-| `.claude/skills/tutor-discursos/` | El tutor: procedimiento, banco de escenas, mapa de la Enseñanza, 11 pasos y script. El nombre de la carpeta quedó de cuando solo cubría discursos |
-| `src/ensenanza/` | Polos, registros según la falta, Wu Wei, paradigmas y los 11 pasos, como datos con tests |
+| `vault/` | El conocimiento: notas enlazadas sobre discursos, virus, el Método, cómo se razona cada herramienta, ejemplos y preguntas abiertas. Empezar por `vault/00-INICIO.md`. Se abre como vault de Obsidian |
+| `CLAUDE.md` | Cómo arranca una sesión nueva y qué reglas sigue |
+| `.claude/skills/tutor-discursos/` | El tutor: procedimiento y script. El nombre de la carpeta quedó de cuando solo cubría discursos |
+| `.claude/skills/marco-discursos/` | El marco compacto y el formato del análisis |
 | `.claude/skills/escena-tribunal/` | Entrevista que arma la escena |
-| `.claude/skills/marco-discursos/` | El marco y el formato del análisis |
-| `.claude/agents/segunda-lectura.md` | Lector independiente, no ve la respuesta de quien practica |
-| `.claude/agents/fiscal.md` | Contradice la lectura de quien practica |
+| `.claude/agents/` | Segunda lectura independiente y fiscal |
 | `src/marco/` | Cuadro, demandas, pasaje a virus, derivas, giro, validación y rutas |
-| `.claude/skills/marco-discursos/referencia.md` | De dónde sale cada parte del marco |
+| `src/ensenanza/` | Polos, registros según la falta, Wu Wei, paradigmas y los 11 pasos, como datos |
+| `src/vault/` | Revisión del vault y armado de la skill desde las notas |
 | `src/tribunal/` | Validación de análisis, comparación lugar por lugar y progreso |
+| `artifact/` | Fuente del Tablero de Discursos |
 | `practicas/` | Registro personal. No se versiona |
+
+El vault es la única fuente de conocimiento. La skill empaquetada lleva una copia aplanada que arma `npm run build:skill`; no se edita a mano.
 
 `scripts/marco.mjs` se genera desde `src/` con `npm run build:cli`. No se edita a mano.
 
