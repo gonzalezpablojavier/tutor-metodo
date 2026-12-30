@@ -212,6 +212,7 @@ export const ARCHIVOS_DE_LA_SKILL: Readonly<Record<string, readonly string[]>> =
     'recorrido-cinico-a-iniciado',
     'quien-enuncia-en-la-segunda-deriva',
     'ejemplos-de-demandas-cruzadas',
+    'ejemplo-cinico-en-la-politica',
   ],
   'escenas.md': ['banco-de-escenas'],
   'referencia.md': [
