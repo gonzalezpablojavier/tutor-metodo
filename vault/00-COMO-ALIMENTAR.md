@@ -25,6 +25,7 @@ Los errores de [[correcciones-al-asistente|Correcciones al asistente]] tienen la
 | Dos fuentes que se contradicen | Las dos versiones, en la nota del concepto | Una línea en [[preguntas-abiertas\|Preguntas abiertas]] | las dos | `abierto` |
 | Una práctica terminada | [[practicas-hechas\|Prácticas hechas]] | La bitácora del tablero, si se usó el tutor | `pablo`, `asistente` | `lectura` |
 | Un caso real | Nota nueva en `05-ejemplos/`, llamada `caso-…` | Se enlaza desde el inicio | `pablo`, `asistente` | `lectura` o `abierto` |
+| Un ejemplo visto en la escuela | [[dicho-por-pablo\|Dicho por Pablo]], textual | Nota en `05-ejemplos/`, llamada `ejemplo-…`, enlazada desde el discurso o virus | `pablo` | `escuela` |
 | Un ejemplo inventado | Nota en `05-ejemplos/`, o en la del concepto | | `asistente` | `lectura` |
 | Algo de afuera de la escuela | Nota en `07-externo/`, con enlaces | | `externo` | `externo` |
 | Un cruce o una idea del asistente | [[hipotesis-del-asistente\|Hipótesis del asistente]] | Si se valida, pasa a la nota del concepto y se borra de ahí | `asistente` | `hipotesis` |
@@ -71,7 +72,7 @@ Solo si hay, y siempre separada de lo anterior.
 - **Nombre del archivo:** minúsculas, con guiones, sin tildes, y único en todo el vault. Las dos notas de arranque, que empiezan con `00-`, son la excepción.
 - **`tipo`:** `concepto`, `discurso`, `virus`, `herramienta`, `procedimiento`, `ejemplo`, `fuente`, `registro`, `pregunta`, `contexto` o `indice`.
 - **`fuentes`:** `material`, `apuntes`, `pablo`, `asistente`, `externo`. Una o varias.
-- **`estado`:** `escuela`, `lectura`, `hipotesis`, `abierto` o `externo`. Si una nota mezcla, manda el más débil.
+- **`estado`:** `escuela`, `lectura`, `hipotesis`, `abierto` o `externo`. Es el de lo principal de la nota. Lo que agrega el asistente va en una sección aparte que lo diga, y se suma `asistente` a las fuentes.
 - **Enlaces:** `[[nombre|texto]]`. Dentro de una tabla, `[[nombre\|texto]]`.
 
 ## Lo que no entra
