@@ -3,7 +3,7 @@
 Repo de un tutor basado en la enseñanza de José Luis Parise (escuela E.D.I.P.O.), tal como está en el material y los apuntes de Pablo. Tiene tres cosas:
 
 - `vault/`: **el conocimiento.** Notas chicas enlazadas. Es la única fuente.
-- `.claude/`: el procedimiento. Skills `tutor-discursos`, `marco-discursos` y `escena-tribunal`, y subagentes `segunda-lectura` y `fiscal`.
+- `.claude/`: el procedimiento. Skills `tutor-discursos`, `marco-discursos`, `escena-tribunal` y `alimentar-vault`, y subagentes `segunda-lectura` y `fiscal`.
 - `src/` y `tests/`: lo que se puede calcular (matemas, derivas, rutas, Wu Wei, pasos) y la revisión del vault.
 
 ## Cómo arrancar una sesión
@@ -11,7 +11,7 @@ Repo de un tutor basado en la enseñanza de José Luis Parise (escuela E.D.I.P.O
 1. Leer `vault/00-INICIO.md`. Es el índice y dice cómo leer cada nota.
 2. Leer `vault/01-fuentes/correcciones-al-asistente.md`. Son los errores que ya se cometieron con esta enseñanza.
 3. **No leer el vault entero.** Abrir solo las notas que la consulta pida, siguiendo enlaces. Para eso existe.
-4. Si Pablo quiere practicar o analizar algo, usar la skill `tutor-discursos`.
+4. Si Pablo quiere practicar o analizar algo, usar la skill `tutor-discursos`. Si trae algo para sumar, la skill `alimentar-vault`.
 
 ## Reglas con la doctrina
 
@@ -26,12 +26,16 @@ Repo de un tutor basado en la enseñanza de José Luis Parise (escuela E.D.I.P.O
 
 ## Cómo se agrega al vault
 
+Usar la skill `alimentar-vault`. El procedimiento completo está en `vault/00-COMO-ALIMENTAR.md`: qué entra, adónde va, el molde de una nota y qué no se guarda. Lo esencial:
+
+- **Primero textual y con fecha, después se pregunta, y recién después se interpreta.**
 - Una idea por nota. Nombre de archivo en minúsculas con guiones, **único en todo el vault**.
 - Cabecera obligatoria: `tipo`, `fuentes` y `estado`. Los valores válidos están en `src/vault/vault.ts`.
 - Enlaces por nombre: `[[nombre|texto]]`. Dentro de una tabla, `[[nombre\|texto]]`.
 - Toda nota nueva se enlaza desde otra, y si abre un tema, desde `vault/00-INICIO.md`.
-- Las notas de discursos y virus llevan el matema en la cabecera, y un test lo compara con el código. Si cambia uno, cambia el otro.
-- No copiar al vault texto largo de libros ni de los apuntes originales: van las ideas ordenadas y el enlace a la fuente.
+- Dos fuentes que se contradicen no se resuelven: quedan las dos, con `estado: abierto`.
+- Lo calculable va primero al código con su test, y después a la nota.
+- Si se toca una nota de `ARCHIVOS_DE_LA_SKILL`, hay que rearmar la skill con `npm run build:skill`.
 
 ## Comandos
 

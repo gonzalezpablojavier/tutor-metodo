@@ -27,6 +27,8 @@ Requiere Node 20 o superior. No hace falta instalar nada para practicar.
 | --- | --- |
 | `vault/` | El conocimiento: notas enlazadas sobre discursos, virus, el Método, cómo se razona cada herramienta, ejemplos y preguntas abiertas. Empezar por `vault/00-INICIO.md`. Se abre como vault de Obsidian |
 | `CLAUDE.md` | Cómo arranca una sesión nueva y qué reglas sigue |
+| `vault/00-COMO-ALIMENTAR.md` | Cómo sumar conocimiento al vault sin romperlo |
+| `.claude/skills/alimentar-vault/` | El mismo procedimiento, para el asistente |
 | `.claude/skills/tutor-discursos/` | El tutor: procedimiento y script. El nombre de la carpeta quedó de cuando solo cubría discursos |
 | `.claude/skills/marco-discursos/` | El marco compacto y el formato del análisis |
 | `.claude/skills/escena-tribunal/` | Entrevista que arma la escena |
